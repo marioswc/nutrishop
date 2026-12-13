@@ -7,9 +7,8 @@ categories.get('/categories', categoryController.getAll);
 
 categories.get('/categories/:id', categoryController.getById);
 
-categories.post('/categories', categoryController.createCategory)
+categories.post('/categories', categoryController.createCategory);
 
 categories.put('/categories/:id', categoryController.updateCategory);
 
 categories.delete('/categories/:id', categoryController.deleteCategory);
-
