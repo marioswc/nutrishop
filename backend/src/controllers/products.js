@@ -1,4 +1,7 @@
-import { validateProductSchema } from '#/schemas/products.js';
+import {
+	validatePartialProduct,
+	validateProductScheme,
+} from '#/schemas/products.js';
 import { productService } from '#/services/products.js';
 
 const getAll = async (_req, res) => {
@@ -16,7 +19,7 @@ const getProdById = async (req, res) => {
 
 const createProd = async (req, res) => {
 	// validate with zod
-	const result = validateProductSchema(req.body);
+	const result = validateProductScheme(req.body);
 	const data = await productService.createProd(result);
 	if (!data) {
 		return res.status(400).json({ error: 'failed creating product' });
@@ -26,7 +29,16 @@ const createProd = async (req, res) => {
 
 const updateProd = async (req, res) => {
 	// validate with zod
-	const result = validateProductSchema(req.body);
+	const result = validateProductScheme(req.body);
+	const data = await productService.updateProd(req.params.id, result);
+	if (!data) {
+		return res.status(404).json({ error: 'item not found' });
+	}
+	return res.status(200).json(data);
+};
+
+const patchProd = async (req, res) => {
+	const result = validatePartialProduct(req.body);
 	const data = await productService.updateProd(req.params.id, result);
 	if (!data) {
 		return res.status(404).json({ error: 'item not found' });
@@ -48,4 +60,5 @@ export const productController = {
 	createProd,
 	updateProd,
 	deleteProd,
+	patchProd,
 };

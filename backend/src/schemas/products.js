@@ -1,6 +1,6 @@
 import z from 'zod';
 
-export const productSchema = z.object({
+export const productScheme = z.object({
 	name: z.string().trim().min(1),
 	description: z.string().trim().min(1),
 	price: z.number().positive(),
@@ -9,10 +9,10 @@ export const productSchema = z.object({
 	image: z.string().trim().min(1),
 });
 
-export function validateProductSchema(input) {
-	return productSchema.parse(input);
+export function validateProductScheme(input) {
+	return productScheme.parse(input);
 }
 
 export function validatePartialProduct(input) {
-	return productSchema.partial().parse(input);
+	return productScheme.partial().parse(input);
 }

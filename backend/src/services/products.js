@@ -32,7 +32,7 @@ const updateProd = async (
 	{ name, description, price, stock, category_id, image },
 ) => {
 	const { rows } = await db.query(
-		'UPDATE products SET name = $1, description = $2, price = $3, stock = $4, category_id = $5, image = $6 WHERE id = $7 RETURNING *',
+		'UPDATE products SET name = COALESCE($1, name), description = COALESCE($2, description), price = COALESCE($3, price),stock = COALESCE($4, stock), category_id = COALESCE($5, category_id), image = COALESCE($6, image) WHERE id = $7 RETURNING *',
 		[name, description, price, stock, category_id, image, prodId],
 	);
 	return rows[0];

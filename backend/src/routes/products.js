@@ -11,4 +11,6 @@ products.get('/products/:id', productController.getProdById);
 
 products.put('/products/:id', productController.updateProd);
 
+products.patch('/products/:id', productController.patchProd);
+
 products.delete('/products/:id', productController.deleteProd);
