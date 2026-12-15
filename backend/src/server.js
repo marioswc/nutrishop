@@ -1,6 +1,7 @@
 import express from 'express';
 import { errorHandler } from '#/middlewares/errorHandler.js';
 import { categories } from '#/routes/categories.js';
+import { products } from '#/routes/products.js';
 
 const app = express();
 
@@ -11,6 +12,7 @@ app.use(express.urlencoded({ extended: true }));
 app.disable('x-powered-by');
 
 app.use('/api', categories);
+app.use('/api', products);
 
 app.use((_req, res) => {
 	res.status(404).json({ error: 'Endpoint not found' });
