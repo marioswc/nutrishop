@@ -1,5 +1,5 @@
 import {
-	validateCategoryScheme,
+	validateCategorySchema,
 	validatePartialCategory,
 } from '#/schemas/categories.js';
 import { categoryService } from '#/services/categories.js';
@@ -19,7 +19,7 @@ const getById = async (req, res) => {
 
 const createCategory = async (req, res) => {
 	// validate with zod
-	const result = validateCategoryScheme(req.body);
+	const result = validateCategorySchema(req.body);
 	const data = await categoryService.createCat(result);
 	if (!data) {
 		return res.status(400).json({ error: 'failed to create a category' });
@@ -36,7 +36,7 @@ const deleteCategory = async (req, res) => {
 };
 
 const updateCategory = async (req, res) => {
-	const result = validateCategoryScheme(req.body);
+	const result = validateCategorySchema(req.body);
 	const data = await categoryService.updateCat(req.params.id, result);
 	if (!data) {
 		return res.status(404).json({ error: 'content not found' });
