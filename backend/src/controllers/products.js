@@ -1,3 +1,4 @@
+import { validateProductSchema } from '#/schemas/products.js';
 import { productService } from '#/services/products.js';
 
 const getAll = async (_req, res) => {
@@ -14,28 +15,9 @@ const getProdById = async (req, res) => {
 };
 
 const createProd = async (req, res) => {
-	const { name, description, price, stock, category_id, image } =
-		req.body ?? {};
-	// validate data before request
-	if (
-		!name?.trim() ||
-		!description?.trim() ||
-		price === undefined ||
-		stock === undefined ||
-		category_id === undefined ||
-		!image?.trim()
-	) {
-		return res.status(400).json({ error: 'Missing required fields' });
-	}
-
-	const data = await productService.createProd(
-		name?.trim(),
-		description?.trim(),
-		price,
-		stock,
-		category_id,
-		image?.trim(),
-	);
+	// validate with zod
+	const result = validateProductSchema(req.body);
+	const data = await productService.createProd(result);
 	if (!data) {
 		return res.status(400).json({ error: 'failed creating product' });
 	}
@@ -43,29 +25,9 @@ const createProd = async (req, res) => {
 };
 
 const updateProd = async (req, res) => {
-	const { name, description, price, stock, category_id, image } =
-		req.body ?? {};
-	// validate data before request
-	if (
-		!name?.trim() ||
-		!description?.trim() ||
-		price === undefined ||
-		stock === undefined ||
-		category_id === undefined ||
-		!image?.trim()
-	) {
-		return res.status(400).json({ error: 'Missing required fields' });
-	}
-
-	const data = await productService.updateProd(
-		req.params.id,
-		name?.trim(),
-		description?.trim(),
-		price,
-		stock,
-		category_id,
-		image?.trim(),
-	);
+	// validate with zod
+	const result = validateProductSchema(req.body);
+	const data = await productService.updateProd(req.params.id, result);
 	if (!data) {
 		return res.status(404).json({ error: 'item not found' });
 	}

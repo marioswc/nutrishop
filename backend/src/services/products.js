@@ -12,14 +12,14 @@ const getById = async (prodId) => {
 	return rows[0];
 };
 
-const createProd = async (
+const createProd = async ({
 	name,
 	description,
 	price,
 	stock,
 	category_id,
 	image,
-) => {
+}) => {
 	const { rows } = await db.query(
 		'INSERT INTO products (name, description, price, stock, category_id, image) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *',
 		[name, description, price, stock, category_id, image],
@@ -29,12 +29,7 @@ const createProd = async (
 
 const updateProd = async (
 	prodId,
-	name,
-	description,
-	price,
-	stock,
-	category_id,
-	image,
+	{ name, description, price, stock, category_id, image },
 ) => {
 	const { rows } = await db.query(
 		'UPDATE products SET name = $1, description = $2, price = $3, stock = $4, category_id = $5, image = $6 WHERE id = $7 RETURNING *',
