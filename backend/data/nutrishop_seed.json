@@ -1,0 +1,164 @@
+[
+	{
+		"name": "Proteins",
+		"slug": "proteins",
+		"products": [
+			{
+				"name": "Optimum Nutrition Gold Standard 100% Whey (5 lb)",
+				"description": "Double Rich Chocolate whey protein blend with 24g of protein and 5.5g of BCAAs per serving. Ideal for daily muscle recovery.",
+				"price": 74.99,
+				"stock": 25,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Gold+Standard+Whey"
+			},
+			{
+				"name": "Dymatize ISO100 Hydrolyzed Whey Isolate (5 lb)",
+				"description": "Gourmet Vanilla fast-digesting hydrolyzed whey protein isolate, low in carbs and fat for lean muscle support.",
+				"price": 89.99,
+				"stock": 18,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=ISO100+Hydrolyzed"
+			},
+			{
+				"name": "Orgain Organic Plant-Based Protein (2 lb)",
+				"description": "Creamy Chocolate Fudge organic pea, brown rice, and chia seed protein blend. Dairy-free and gluten-free.",
+				"price": 34.99,
+				"stock": 30,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Orgain+Plant+Protein"
+			},
+			{
+				"name": "Optimum Nutrition 100% Micellar Casein (4 lb)",
+				"description": "Chocolate Supreme slow-digesting protein ideal for nighttime use to support overnight muscle protein synthesis.",
+				"price": 64.99,
+				"stock": 12,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Micellar+Casein"
+			}
+		]
+	},
+	{
+		"name": "Creatine",
+		"slug": "creatine",
+		"products": [
+			{
+				"name": "Optimum Nutrition Micronized Creatine Powder (300 g)",
+				"description": "Unflavored 100% pure micronized creatine monohydrate for easy mixing. 5g per serving, 60 servings.",
+				"price": 24.99,
+				"stock": 40,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=ON+Creatine+300g"
+			},
+			{
+				"name": "Thorne Creatine Monohydrate (450 g)",
+				"description": "Unflavored NSF Certified for Sport creatine monohydrate engineered for maximum purity and absorption. 90 servings.",
+				"price": 42.0,
+				"stock": 22,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Thorne+Creatine"
+			},
+			{
+				"name": "MuscleTech Platinum 100% Creatine (400 g)",
+				"description": "Unflavored ultra-pure micronized creatine monohydrate supporting strength gains and lean muscle volume. 80 servings.",
+				"price": 26.99,
+				"stock": 35,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Platinum+Creatine"
+			}
+		]
+	},
+	{
+		"name": "Pre-Workouts",
+		"slug": "pre-workouts",
+		"products": [
+			{
+				"name": "Cellucor C4 Original Pre-Workout (30 Servings)",
+				"description": "Fruit Punch classic pre-workout with 150mg caffeine, beta-alanine, and arginine for explosive training energy.",
+				"price": 29.99,
+				"stock": 28,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=C4+Original"
+			},
+			{
+				"name": "Insane Labz Psychotic Pre-Workout (35 Servings)",
+				"description": "Blue Raspberry high-stimulant formula for experienced lifters focused on sustained energy and mental focus.",
+				"price": 36.99,
+				"stock": 14,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Psychotic+Pre"
+			},
+			{
+				"name": "Ghost Legend Pre-Workout (30 Servings)",
+				"description": "Sour Watermelon transparent-label pre-workout with L-citrulline, beta-alanine, and natural caffeine.",
+				"price": 44.99,
+				"stock": 10,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Ghost+Legend"
+			}
+		]
+	},
+	{
+		"name": "Amino Acids & Recovery",
+		"slug": "amino-acids-recovery",
+		"products": [
+			{
+				"name": "Scivation XTEND Original BCAA (30 Servings)",
+				"description": "Mango Madness intra-workout formula with 7g of BCAAs in a 2:1:1 ratio and hydrating electrolytes.",
+				"price": 27.99,
+				"stock": 20,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=XTEND+BCAA"
+			},
+			{
+				"name": "Nutricost L-Glutamine Powder (500 g)",
+				"description": "Unflavored pure L-Glutamine powder to support post-workout muscle recovery and gut health. 100 servings.",
+				"price": 21.95,
+				"stock": 27,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=L-Glutamine"
+			}
+		]
+	},
+	{
+		"name": "Vitamins & Health",
+		"slug": "vitamins-health",
+		"products": [
+			{
+				"name": "NOW Foods Ultra Omega-3 (90 Softgels)",
+				"description": "Concentrated molecularly distilled fish oil delivering 500mg EPA and 250mg DHA per softgel.",
+				"price": 22.99,
+				"stock": 32,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Ultra+Omega+3"
+			},
+			{
+				"name": "NOW Foods Magnesium Citrate 400 mg (120 Capsules)",
+				"description": "Highly bioavailable magnesium supporting muscle function, nervous system health, and sleep quality.",
+				"price": 16.99,
+				"stock": 45,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Magnesium+Citrate"
+			},
+			{
+				"name": "Optimum Nutrition Opti-Men Multivitamin (90 Tablets)",
+				"description": "Comprehensive daily multivitamin complex with amino acids and botanical extracts for active men.",
+				"price": 32.99,
+				"stock": 19,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Opti-Men"
+			}
+		]
+	},
+	{
+		"name": "Snacks & Accessories",
+		"slug": "snacks-accessories",
+		"products": [
+			{
+				"name": "Quest Protein Bar Cookies & Cream (12-Pack)",
+				"description": "Box of 12 high-protein bars with 20g of protein, high fiber, and less than 1g of sugar per bar.",
+				"price": 31.99,
+				"stock": 16,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Quest+Bars+12pk"
+			},
+			{
+				"name": "BlenderBottle Classic V2 Shaker (28 oz)",
+				"description": "Matte Black BPA-free shaker bottle with stainless steel BlenderBall whisk and leak-proof flip cap.",
+				"price": 12.99,
+				"stock": 50,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Shaker+28oz"
+			},
+			{
+				"name": "Harbinger Padded Lifting Straps (1 Pair)",
+				"description": "Heavy-duty cotton straps with neoprene wrist padding to improve grip on rows, pulls, and deadlifts.",
+				"price": 15.99,
+				"stock": 0,
+				"image": "https://placehold.co/600x600/111111/ffffff?text=Lifting+Straps"
+			}
+		]
+	}
+]
