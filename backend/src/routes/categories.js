@@ -11,4 +11,6 @@ categories.post('/categories', categoryController.createCategory);
 
 categories.put('/categories/:id', categoryController.updateCategory);
 
+categories.patch('/categories/:id', categoryController.patchCategory);
+
 categories.delete('/categories/:id', categoryController.deleteCategory);

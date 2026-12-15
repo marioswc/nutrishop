@@ -12,7 +12,7 @@ const getCatById = async (catId) => {
 	return rows[0];
 };
 
-const createCat = async (name, slug) => {
+const createCat = async ({ name, slug }) => {
 	const { rows } = await db.query(
 		'INSERT INTO categories (name, slug) VALUES ($1, $2) RETURNING *',
 		[name, slug],
@@ -28,9 +28,9 @@ const deleteCat = async (catId) => {
 	return rows[0];
 };
 
-const updateCat = async (catId, name, slug) => {
+const updateCat = async (catId, { name, slug }) => {
 	const { rows } = await db.query(
-		'UPDATE categories SET name = $1, slug = $2 WHERE id = $3 RETURNING *',
+		'UPDATE categories SET name = COALESCE($1, name), slug = COALESCE($2, slug) WHERE id = $3 RETURNING *',
 		[name, slug, catId],
 	);
 	return rows[0];

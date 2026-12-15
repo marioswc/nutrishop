@@ -1,3 +1,7 @@
+import {
+	validateCategoryScheme,
+	validatePartialCategory,
+} from '#/schemas/categories.js';
 import { categoryService } from '#/services/categories.js';
 
 const getAll = async (_req, res) => {
@@ -14,13 +18,9 @@ const getById = async (req, res) => {
 };
 
 const createCategory = async (req, res) => {
-	const { name, slug } = req.body ?? {};
-
-	if (!name?.trim() || !slug?.trim()) {
-		return res.status(400).json({ error: 'Missing required fields' });
-	}
-
-	const data = await categoryService.createCat(name?.trim(), slug?.trim());
+	// validate with zod
+	const result = validateCategoryScheme(req.body);
+	const data = await categoryService.createCat(result);
 	if (!data) {
 		return res.status(400).json({ error: 'failed to create a category' });
 	}
@@ -36,17 +36,17 @@ const deleteCategory = async (req, res) => {
 };
 
 const updateCategory = async (req, res) => {
-	const { name, slug } = req.body ?? {};
-
-	if (!name?.trim() || !slug?.trim()) {
-		return res.status(400).json({ error: 'Missing required fields' });
+	const result = validateCategoryScheme(req.body);
+	const data = await categoryService.updateCat(req.params.id, result);
+	if (!data) {
+		return res.status(404).json({ error: 'content not found' });
 	}
+	return res.status(200).json(data);
+};
 
-	const data = await categoryService.updateCat(
-		req.params.id,
-		name?.trim(),
-		slug?.trim(),
-	);
+const patchCategory = async (req, res) => {
+	const result = validatePartialCategory(req.body);
+	const data = await categoryService.updateCat(req.params.id, result);
 	if (!data) {
 		return res.status(404).json({ error: 'content not found' });
 	}
@@ -59,4 +59,5 @@ export const categoryController = {
 	createCategory,
 	deleteCategory,
 	updateCategory,
+	patchCategory,
 };
