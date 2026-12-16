@@ -1,7 +1,27 @@
 import db from '#/config/db.js';
 
-const getAll = async () => {
-	const { rows } = await db.query('SELECT * FROM products');
+const getAll = async ({
+	name,
+	description,
+	price,
+	stock,
+	category_id,
+} = {}) => {
+	const { rows } = await db.query(
+		`SELECT * FROM products
+             WHERE ($1::text IS NULL OR name ILIKE '%' || $1 || '%')
+               AND ($2::text IS NULL OR description ILIKE '%' || $2 || '%')
+               AND ($3::numeric IS NULL OR price = $3)
+               AND ($4::int IS NULL OR stock = $4)
+               AND ($5::int IS NULL OR category_id = $5)`,
+		[
+			name ?? null,
+			description ?? null,
+			price ?? null,
+			stock ?? null,
+			category_id ?? null,
+		],
+	);
 	return rows;
 };
 

@@ -1,11 +1,14 @@
 import {
 	validatePartialProduct,
+	validateProductQuery,
 	validateProductSchema,
 } from '#/schemas/products.js';
 import { productService } from '#/services/products.js';
 
-const getAll = async (_req, res) => {
-	const data = await productService.getAll();
+const getAll = async (req, res) => {
+	// validate filters
+	const filters = validateProductQuery(req.query);
+	const data = await productService.getAll(filters);
 	return res.status(200).json(data);
 };
 
