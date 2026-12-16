@@ -1,11 +1,14 @@
 import {
+	validateCategoryQuery,
 	validateCategorySchema,
 	validatePartialCategory,
 } from '#/schemas/categories.js';
 import { categoryService } from '#/services/categories.js';
 
-const getAll = async (_req, res) => {
-	const data = await categoryService.getAllCat();
+const getAll = async (req, res) => {
+	// validate filters
+	const filters = validateCategoryQuery(req.query);
+	const data = await categoryService.getAllCat(filters);
 	res.status(200).json(data);
 };
 

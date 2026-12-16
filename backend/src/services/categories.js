@@ -1,7 +1,12 @@
 import db from '#/config/db.js';
 
-const getAllCat = async () => {
-	const { rows } = await db.query('SELECT * FROM categories');
+const getAllCat = async ({ name, slug } = {}) => {
+	const { rows } = await db.query(
+		`SELECT * FROM categories
+             WHERE ($1::text IS NULL OR name ILIKE '%' || $1 || '%')
+               AND ($2::text IS NULL OR slug ILIKE '%' || $2 || '%')`,
+		[name ?? null, slug ?? null],
+	);
 	return rows;
 };
 
