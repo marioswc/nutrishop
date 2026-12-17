@@ -4,18 +4,22 @@ import pg from 'pg';
 const { Pool } = pg;
 
 const { PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE } = process.env;
-// postgresql://postgres@127.0.0.1:5432/postgres
-const connectionString = `postgresql://${PGUSER}:${PGPASSWORD}@${PGHOST}:${PGPORT}/${PGDATABASE}`;
 
 export const pool = new Pool({
 	allowExitOnIdle: true,
-	connectionString,
+	host: PGHOST,
+	port: PGPORT,
+	user: PGUSER,
+	password: PGPASSWORD,
+	database: PGDATABASE,
 });
 
 try {
 	await pool.query('SELECT NOW()');
+	console.log('Database connected successfully');
 } catch (error) {
-	console.log(error);
+	console.error('Database connection failed:', error);
+	throw error;
 }
 
 export default pool;
