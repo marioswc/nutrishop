@@ -1,10 +1,13 @@
 import db from '#/config/db.js';
+import { runMigrations } from '../db/run-migrations.js';
 import seedData from './nutrishop_seed.json' with { type: 'json' };
 
 const client = await db.connect();
 
 try {
 	await client.query('BEGIN');
+
+	const { applied } = await runMigrations(client);
 
 	let productCount = 0;
 
@@ -42,7 +45,7 @@ try {
 
 	await client.query('COMMIT');
 	console.log(
-		`Seed completed: ${seedData.length} categories processed, ${productCount} new products inserted.`,
+		`Seed completed: ${applied.length} migration(s) applied, ${seedData.length} categories processed, ${productCount} new products inserted.`,
 	);
 } catch (error) {
 	await client.query('ROLLBACK');
