@@ -1,4 +1,5 @@
 import cors from 'cors';
+import { rateLimit } from 'express-rate-limit';
 
 // modify later origins allowed on prod
 const originsAllowed = [
@@ -15,3 +16,11 @@ export const corsOptions = () =>
 		origin: originsAllowed,
 		methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
 	});
+
+export const limiter = rateLimit({
+	windowMs: 15 * 60 * 1000,
+	max: 100,
+	standardHeaders: 'draft-8',
+	legacyHeaders: false,
+	message: { error: 'Too many requests, please try again later' },
+});
