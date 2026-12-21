@@ -25,7 +25,7 @@ nutrishop/
 
 ### Prerequisites
 
-- **Node.js** v20+
+- **Node.js** v24+
 - **pnpm** v12+
 - **PostgreSQL**
 

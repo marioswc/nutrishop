@@ -4,7 +4,7 @@ REST API for the NutriShop catalog (categories and products).
 
 ## Prerequisites
 
-- **Node.js** v20 or higher
+- **Node.js** v24 or higher
 - **pnpm** v12+
 - **PostgreSQL** running locally (or a hosted instance)
 
