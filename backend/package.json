@@ -4,6 +4,7 @@
 	"description": "",
 	"main": "index.js",
 	"scripts": {
+		"start": "node src/server.js",
 		"test": "node --test",
 		"dev": "node --watch src/server.js",
 		"check": "biome check --write",
