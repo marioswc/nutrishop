@@ -32,21 +32,43 @@ describe('Products API (/api/products)', () => {
 		await db.end();
 	});
 
-	it('GET /api/products responds with 200 and an array', async () => {
+	it('GET /api/products responds with 200 and paginated products using default pagination', async () => {
 		const routeProduct = '/api/products';
 		const response = await request(app).get(routeProduct);
 		assert.strictEqual(response.status, 200);
-		assert.ok(Array.isArray(response.body));
+		assert.strictEqual(response.body.pagination.page, 1);
+		assert.strictEqual(response.body.pagination.limit, 10);
+		assert.ok(Array.isArray(response.body.data));
 	});
 
-	it('GET /api/products responds with 200 and an empty array when query has no matches', async () => {
+	it('GET /api/products responds with 200 and respects page and limit params', async () => {
+		const routeProduct = '/api/products';
+		const queryParams = { page: 1, limit: 2 };
+		const response = await request(app).get(routeProduct).query(queryParams);
+		assert.strictEqual(response.status, 200);
+		assert.ok(Array.isArray(response.body.data));
+		assert.ok(response.body.data.length <= 2);
+		assert.strictEqual(response.body.pagination.page, 1);
+		assert.strictEqual(response.body.pagination.limit, 2);
+	});
+
+	it('GET /api/products responds with 400 when limit exceeds max', async () => {
+		const routeProduct = '/api/products';
+		const queryParams = { limit: 40 };
+		const response = await request(app).get(routeProduct).query(queryParams);
+		assert.strictEqual(response.status, 400);
+	});
+
+	it('GET /api/products responds with 200 and empty results when query has no matches', async () => {
 		const routeProduct = '/api/products';
 		const queryParam = { name: 'Fries' };
 
 		const response = await request(app).get(routeProduct).query(queryParam);
 
 		assert.strictEqual(response.status, 200);
-		assert.deepEqual(response.body, []);
+		assert.strictEqual(response.body.pagination.total, 0);
+		assert.strictEqual(response.body.pagination.totalPages, 0);
+		assert.deepEqual(response.body.data, []);
 	});
 
 	it('POST /api/products responds with 201 and normalizes fields when creating a product', async () => {

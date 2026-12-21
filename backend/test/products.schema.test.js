@@ -8,7 +8,7 @@ import {
 } from '#/schemas/products.js';
 
 describe('Product schema validation', () => {
-	it('rejects empty fields', () => {
+	it('rejects missing required fields', () => {
 		const input = {};
 		assert.throws(() => validateProductSchema(input), ZodError);
 	});
@@ -83,10 +83,37 @@ describe('Product schema validation', () => {
 		assert.throws(() => validateProductQuery(input), ZodError);
 	});
 
-	it('returns undefined when stock query is an empty string', () => {
-		const result = validateProductQuery({ stock: '' });
+	it('applies default pagination when page and limit are empty strings', () => {
+		const input = {
+			page: '',
+			limit: '',
+		};
+		const result = validateProductQuery(input);
+		assert.deepEqual(result, { page: 1, limit: 10 });
+	});
+
+	it('rejects invalid pagination values', () => {
+		const input = {
+			page: '0',
+			limit: '3',
+		};
+
+		assert.throws(() => validateProductQuery(input), ZodError);
+		assert.throws(() => validateProductQuery({ page: '0' }), ZodError);
+		assert.throws(() => validateProductQuery({ limit: '0' }), ZodError);
+		assert.throws(() => validateProductQuery({ limit: '26' }), ZodError);
+	});
+
+	it('returns undefined for empty numeric query filters', () => {
+		const result = validateProductQuery({
+			stock: '',
+			price: '',
+			category_id: '',
+		});
 
 		assert.strictEqual(result.stock, undefined);
+		assert.strictEqual(result.price, undefined);
+		assert.strictEqual(result.category_id, undefined);
 	});
 
 	it('coerces numeric string query filters to numbers', () => {
@@ -101,6 +128,8 @@ describe('Product schema validation', () => {
 			price: 74.99,
 			stock: 25,
 			category_id: 1,
+			page: 1,
+			limit: 10,
 		});
 	});
 

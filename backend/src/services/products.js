@@ -6,23 +6,52 @@ const getAll = async ({
 	price,
 	stock,
 	category_id,
+	page = 1,
+	limit = 10,
 } = {}) => {
-	const { rows } = await db.query(
-		`SELECT * FROM products
-             WHERE ($1::text IS NULL OR name ILIKE '%' || $1 || '%')
+	const offset = (page - 1) * limit;
+	const whereClause = `             
+			WHERE ($1::text IS NULL OR name ILIKE '%' || $1 || '%')
                AND ($2::text IS NULL OR description ILIKE '%' || $2 || '%')
                AND ($3::numeric IS NULL OR price = $3)
                AND ($4::int IS NULL OR stock = $4)
-               AND ($5::int IS NULL OR category_id = $5)`,
-		[
-			name ?? null,
-			description ?? null,
-			price ?? null,
-			stock ?? null,
-			category_id ?? null,
-		],
-	);
-	return rows;
+               AND ($5::int IS NULL OR category_id = $5)`;
+	const filterValues = [
+		name ?? null,
+		description ?? null,
+		price ?? null,
+		stock ?? null,
+		category_id ?? null,
+	];
+	const [productsResult, countResult] = await Promise.all([
+		// 1) get te products
+		db.query(
+			`SELECT * FROM products
+    		 ${whereClause}
+    		 ORDER BY id ASC
+                 LIMIT $6 OFFSET $7`,
+			[...filterValues, limit, offset],
+		),
+		// 2) get total products
+		db.query(
+			`SELECT COUNT(*)::int AS total FROM products
+    		 ${whereClause}`,
+			filterValues,
+		),
+	]);
+	const total = countResult.rows[0].total;
+	const totalPages = Math.ceil(total / limit);
+	return {
+		data: productsResult.rows,
+		pagination: {
+			page,
+			limit,
+			total,
+			totalPages,
+			hasNextPage: page < totalPages,
+			hasPrevPage: page > 1,
+		},
+	};
 };
 
 const getById = async (prodId) => {

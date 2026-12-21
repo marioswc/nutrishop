@@ -8,7 +8,7 @@ import {
 } from '#/schemas/categories.js';
 
 describe('Category schema validation', () => {
-	it('rejects empty fields', () => {
+	it('rejects missing required fields', () => {
 		assert.throws(() => validateCategorySchema({}), ZodError);
 	});
 

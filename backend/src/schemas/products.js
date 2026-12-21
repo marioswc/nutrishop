@@ -18,12 +18,26 @@ const partialProductSchema = productSchema
 const productQuery = z.object({
 	name: z.string().trim().min(1).max(255).optional(),
 	description: z.string().trim().min(1).optional(),
-	price: z.coerce.number().positive().max(99999999.99).optional(),
+	price: z.preprocess(
+		(val) => (val === '' ? undefined : val),
+		z.coerce.number().positive().max(99999999.99).optional(),
+	),
 	stock: z.preprocess(
 		(val) => (val === '' ? undefined : val),
 		z.coerce.number().int().min(0).optional(),
 	),
-	category_id: z.coerce.number().int().positive().optional(),
+	category_id: z.preprocess(
+		(val) => (val === '' ? undefined : val),
+		z.coerce.number().int().positive().optional(),
+	),
+	page: z.preprocess(
+		(val) => (val === '' ? undefined : val),
+		z.coerce.number().int().min(1).default(1),
+	),
+	limit: z.preprocess(
+		(val) => (val === '' ? undefined : val),
+		z.coerce.number().int().min(1).max(25).default(10),
+	),
 });
 
 export function validateProductSchema(input) {
