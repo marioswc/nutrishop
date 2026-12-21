@@ -1,0 +1,163 @@
+import assert from 'node:assert/strict';
+import { after, before, describe, it } from 'node:test';
+import request from 'supertest';
+import { app } from '#/app.js';
+import db from '#/config/db.js';
+
+describe('Products API (/api/products)', () => {
+	// init data to use
+	let createdCategoryId;
+	let createdProductId;
+
+	// create temp category for associated products
+	before(async () => {
+		const data = {
+			name: 'Temp Category',
+			slug: `temp-category-${Date.now()}`,
+		};
+		const response = await request(app).post('/api/categories').send(data);
+		assert.strictEqual(response.status, 201);
+		createdCategoryId = response.body.id;
+	});
+
+	after(async () => {
+		if (createdProductId) {
+			await db.query('DELETE FROM products WHERE id = $1', [createdProductId]);
+		}
+		if (createdCategoryId) {
+			await db.query('DELETE FROM categories WHERE id = $1', [
+				createdCategoryId,
+			]);
+		}
+		await db.end();
+	});
+
+	it('GET /api/products responds with 200 and an array', async () => {
+		const routeProduct = '/api/products';
+		const response = await request(app).get(routeProduct);
+		assert.strictEqual(response.status, 200);
+		assert.ok(Array.isArray(response.body));
+	});
+
+	it('GET /api/products responds with 200 and an empty array when query has no matches', async () => {
+		const routeProduct = '/api/products';
+		const queryParam = { name: 'Fries' };
+
+		const response = await request(app).get(routeProduct).query(queryParam);
+
+		assert.strictEqual(response.status, 200);
+		assert.deepEqual(response.body, []);
+	});
+
+	it('POST /api/products responds with 201 and normalizes fields when creating a product', async () => {
+		const routeProduct = '/api/products';
+		const payload = {
+			name: `     Test Whey ${Date.now()}     `,
+			description: '   Test product description ',
+			price: 49.99,
+			stock: 10,
+			category_id: createdCategoryId,
+			image: 'https://placehold.co/600x600/111111/ffffff?text=Test',
+		};
+		const response = await request(app).post(routeProduct).send(payload);
+		assert.strictEqual(response.status, 201);
+		assert.deepEqual(response.body.name, payload.name.trim());
+		assert.deepEqual(response.body.category_id, payload.category_id);
+		assert.ok(response.body.id);
+		createdProductId = response.body.id;
+	});
+
+	it('POST /api/products responds with 400 for empty required fields', async () => {
+		const routeProduct = '/api/products';
+		const payload = {
+			name: '',
+			description: 'Test product description',
+			price: 49.99,
+			stock: 10,
+			category_id: createdCategoryId,
+			image: 'https://placehold.co/600x600/111111/ffffff?text=Test',
+		};
+		const response = await request(app).post(routeProduct).send(payload);
+		assert.strictEqual(response.status, 400);
+	});
+
+	it('POST /api/products responds with 409 for a non-existent category_id', async () => {
+		const payload = {
+			name: `Orphan Product ${Date.now()}`,
+			description: 'Product with invalid foreign key',
+			price: 29.99,
+			stock: 5,
+			category_id: 999999,
+			image: 'https://placehold.co/600x600/111111/ffffff?text=Orphan',
+		};
+		const response = await request(app).post('/api/products').send(payload);
+		assert.strictEqual(response.status, 409);
+	});
+
+	it('GET /api/products/:id responds with 200 for an existing product', async () => {
+		const routeProduct = `/api/products/${createdProductId}`;
+		const response = await request(app).get(routeProduct);
+		assert.strictEqual(response.status, 200);
+	});
+
+	it('GET /api/products/:id responds with 404 when not found', async () => {
+		const notExistingId = 999999;
+		const routeProduct = `/api/products/${notExistingId}`;
+		const response = await request(app).get(routeProduct);
+		assert.strictEqual(response.status, 404);
+	});
+
+	it('PATCH /api/products/:id responds with 200 when updating partially', async () => {
+		const routeProduct = `/api/products/${createdProductId}`;
+		const payload = {
+			name: 'Test updated',
+			description: 'Test product description updated',
+		};
+
+		const response = await request(app).patch(routeProduct).send(payload);
+		assert.strictEqual(response.body.name, payload.name);
+		assert.strictEqual(response.status, 200);
+	});
+
+	it('PATCH /api/products/:id responds with 400 for invalid fields', async () => {
+		const routeProduct = `/api/products/${createdProductId}`;
+		const payload = {
+			name: '',
+			description: 'Test product description updated',
+		};
+		const response = await request(app).patch(routeProduct).send(payload);
+		assert.strictEqual(response.status, 400);
+	});
+
+	it('PUT /api/products/:id responds with 200 when replacing a product', async () => {
+		const routeProduct = `/api/products/${createdProductId}`;
+		const payload = {
+			name: `Full Updated Whey ${Date.now()}`,
+			description: 'Full updated product description',
+			price: 59.99,
+			stock: 20,
+			category_id: createdCategoryId,
+			image: 'https://placehold.co/600x600/111111/ffffff?text=Updated',
+		};
+
+		const response = await request(app).put(routeProduct).send(payload);
+		assert.strictEqual(response.status, 200);
+		assert.strictEqual(response.body.name, payload.name);
+		assert.strictEqual(Number(response.body.price), payload.price);
+		assert.strictEqual(response.body.stock, payload.stock);
+	});
+
+	it('DELETE /api/products/:id responds with 404 when not found', async () => {
+		const notExistingId = 999999;
+		const routeProduct = `/api/products/${notExistingId}`;
+		const response = await request(app).delete(routeProduct);
+		assert.strictEqual(response.status, 404);
+	});
+
+	it('DELETE /api/products/:id responds with 204 when deleting a product', async () => {
+		const routeProduct = `/api/products/${createdProductId}`;
+		const response = await request(app).delete(routeProduct);
+		assert.strictEqual(response.status, 204);
+		createdProductId = null;
+	});
+});
