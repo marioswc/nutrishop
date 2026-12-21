@@ -7,6 +7,7 @@ import { products } from '#/routes/products.js';
 
 export const app = express();
 
+app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(corsOptions());
 app.use('/health', health);

@@ -3,16 +3,25 @@ import pg from 'pg';
 
 const { Pool } = pg;
 
-const { PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE } = process.env;
+const { DATABASE_URL, PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE } =
+	process.env;
 
-export const pool = new Pool({
-	allowExitOnIdle: true,
-	host: PGHOST,
-	port: PGPORT,
-	user: PGUSER,
-	password: PGPASSWORD,
-	database: PGDATABASE,
-});
+export const pool = new Pool(
+	DATABASE_URL
+		? {
+				allowExitOnIdle: true,
+				connectionString: DATABASE_URL,
+				ssl: { rejectUnauthorized: false },
+			}
+		: {
+				allowExitOnIdle: true,
+				host: PGHOST,
+				port: PGPORT,
+				user: PGUSER,
+				password: PGPASSWORD,
+				database: PGDATABASE,
+			},
+);
 
 try {
 	await pool.query('SELECT NOW()');
