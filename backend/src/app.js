@@ -2,15 +2,17 @@ import express from 'express';
 import { corsOptions, limiter } from '#/middlewares/CORS.js';
 import { errorHandler } from '#/middlewares/errorHandler.js';
 import { categories } from '#/routes/categories.js';
+import { health } from '#/routes/health.js';
 import { products } from '#/routes/products.js';
 
 export const app = express();
 
+app.disable('x-powered-by');
 app.use(corsOptions());
+app.use('/health', health);
 app.use(limiter);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.disable('x-powered-by');
 app.use('/api', categories);
 app.use('/api', products);
 
