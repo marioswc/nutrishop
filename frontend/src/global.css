@@ -10,22 +10,22 @@
   --color-primary-hover: #1C2BB5;
   --color-secondary: #C6F432;
 
-  --bg-page: #F3F5FE;
-  --bg-header: #FFFFFF;
-  --bg-btn-secondary: #E6E9FD;
+  --color-page: #F3F5FE;
+  --color-header: #FFFFFF;
+  --color-btn-secondary: #E6E9FD;
 
-  --border-color: #D5D9F2;
+  --color-border: #D5D9F2;
 
-  --text-main: #101436;
-  --text-help: #5A5F7E;
-  --text-light: #FFFFFF;
+  --color-main: #101436;
+  --color-help: #5A5F7E;
+  --color-light: #FFFFFF;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: var(--bg-page);
-    color: var(--text-main);
+    background-color: var(--color-page);
+    color: var(--color-main);
   }
 
   h1,
@@ -36,9 +36,14 @@
   h6 {
     font-family: var(--font-display);
     font-weight: 700;
+    text-wrap: balance;
   }
 
   p {
     text-wrap: pretty;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
   }
 }
