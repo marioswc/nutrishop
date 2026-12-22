@@ -1,9 +1,15 @@
-function app() {
+import Footer from "#/components/layout/Footer.jsx";
+import Header from "#/components/layout/Header.jsx";
+import Main from "#/components/layout/Main.jsx";
+
+function App() {
   return (
-    <>
-      <h1>Hello world</h1>
-    </>
+    <div className="min-h-dvh flex flex-col">
+      <Header />
+      <Main />
+      <Footer />
+    </div>
   );
 }
 
-export default app;
+export default App;
