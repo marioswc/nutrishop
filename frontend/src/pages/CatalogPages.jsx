@@ -1,7 +1,8 @@
 import { useState } from "react";
+import ProductFilter from "#/features/products/components/ProductFilter.jsx";
 import ProductGrid from "#/features/products/components/ProductGrid.jsx";
+import ProductGridSkeleton from "#/features/products/components/ProductGridSkeleton.jsx";
 import { useProducts } from "#/features/products/hooks/useProducts.js";
-import ProductFilter from "../features/products/components/ProductFilter";
 
 function CatalogPages() {
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -17,7 +18,7 @@ function CatalogPages() {
         selectedCategory={selectedCategory}
         onSelectCategory={setSelectedCategory}
       />
-      {isLoading && <p>Loading products...</p>}
+      {isLoading && <ProductGridSkeleton />}
       {error && <p className="text-red-600">{error}</p>}
       {!isLoading && !error && <ProductGrid products={products} />}
     </section>
