@@ -1,19 +1,22 @@
 import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 
-// modify later origins allowed on prod
-const originsAllowed = [
-	'https://www.mariosdev.me',
-	'https://mariosdev.me',
-	'http://localhost:3000',
-	'http://localhost:5173',
-];
+const defaultOrigins = ['http://localhost:3000', 'http://localhost:5173'];
+
+const getAllowedOrigins = () => {
+	const envOrigins = (process.env.CORS_ORIGINS || '')
+		.split(',')
+		.map((origin) => origin.trim().replace(/\/$/, ''))
+		.filter(Boolean);
+
+	return [...new Set([...defaultOrigins, ...envOrigins])];
+};
 
 export const corsOptions = () =>
 	// add later the headers for auth
 	cors({
 		allowedHeaders: ['Content-Type', 'Authorization'],
-		origin: originsAllowed,
+		origin: getAllowedOrigins(),
 		methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
 	});
 

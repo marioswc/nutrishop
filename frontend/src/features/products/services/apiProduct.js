@@ -1,0 +1,16 @@
+import { apiFetch } from "./apiClient.js";
+
+export function getProducts(
+	{ page = 1, limit = 10, categoryId, name } = {},
+	signal,
+) {
+	const params = new URLSearchParams({
+		page: String(page),
+		limit: String(limit),
+	});
+
+	if (categoryId) params.set("category_id", String(categoryId));
+	if (name) params.set("name", name.trim());
+
+	return apiFetch(`/api/products?${params.toString()}`, { signal });
+}

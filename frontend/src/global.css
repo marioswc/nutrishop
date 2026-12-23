@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/outfit";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Outfit Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-primary: #2B3FE8;
+  --color-primary-hover: #1C2BB5;
+  --color-secondary: #C6F432;
+
+  --color-page: #F3F5FE;
+  --color-header: #FFFFFF;
+  --color-cards: #FFFFFF;
+  --color-btn-secondary: #E6E9FD;
+
+  --color-border: #D5D9F2;
+
+  --color-main: #101436;
+  --color-help: #5A5F7E;
+  --color-light: #FFFFFF;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-page);
+    color: var(--color-main);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: var(--color-main);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
