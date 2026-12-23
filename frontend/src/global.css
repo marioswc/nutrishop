@@ -12,6 +12,7 @@
 
   --color-page: #F3F5FE;
   --color-header: #FFFFFF;
+  --color-cards: #FFFFFF;
   --color-btn-secondary: #E6E9FD;
 
   --color-border: #D5D9F2;
@@ -35,6 +36,7 @@
   h5,
   h6 {
     font-family: var(--font-display);
+    color: var(--color-main);
     font-weight: 700;
     text-wrap: balance;
   }
