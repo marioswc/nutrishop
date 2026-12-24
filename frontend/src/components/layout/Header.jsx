@@ -1,7 +1,8 @@
-import { Search, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import logoNutrishop from "#/assets/logo-nutrishop.svg";
+import SearchBar from "../../features/products/components/SearchBar";
 
-function Header() {
+function Header({ search, onSearch }) {
   return (
     <header className="sticky top-0 z-40 bg-header text-main py-4 border-b border-border">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 px-4 sm:px-6">
@@ -15,19 +16,7 @@ function Header() {
           </span>
         </a>
         <div className="flex flex-1 items-center justify-end gap-2 min-w-0">
-          <div className="w-full max-w-50 sm:max-w-xs min-w-0 flex items-center gap-1.5 border border-border px-2.5 rounded-lg bg-transparent text-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-colors">
-            <Search
-              className="size-3.5 shrink-0 text-help"
-              strokeWidth={2}
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              aria-label="Search product"
-              placeholder="Search product"
-              className="w-full min-w-0 bg-transparent text-main placeholder:text-help py-1.5 focus:outline-none"
-            />
-          </div>
+          <SearchBar value={search} onChange={onSearch} />
           <button
             type="button"
             aria-label="Open cart"

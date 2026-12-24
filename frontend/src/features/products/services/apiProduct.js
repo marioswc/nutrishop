@@ -10,7 +10,7 @@ export function getProducts(
 	});
 
 	if (categoryId) params.set("category_id", String(categoryId));
-	if (name) params.set("name", name.trim());
+	if (name?.trim()) params.set("name", name.trim());
 
 	return apiFetch(`/api/products?${params.toString()}`, { signal });
 }

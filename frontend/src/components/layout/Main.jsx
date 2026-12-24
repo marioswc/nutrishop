@@ -1,9 +1,9 @@
 import CatalogPages from "#/pages/CatalogPages.jsx";
 
-function Main() {
+function Main({ search }) {
   return (
     <main className="flex-1">
-      <CatalogPages />
+      <CatalogPages search={search} />
     </main>
   );
 }
