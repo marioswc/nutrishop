@@ -1,7 +1,12 @@
 import { ShoppingBagIcon } from "lucide-react";
+import { useCart } from "#/features/cart/hooks/useCart.js";
 
 function ProductCard({ product }) {
   const formattedPrice = Number(product.price).toFixed(2);
+  const { items, addItem } = useCart();
+  const cartItem = items.find((item) => item.id === product.id);
+  const isOutOfStock =
+    product.stock <= 0 || (cartItem?.quantity ?? 0) >= product.stock;
 
   return (
     <article className="w-full h-full min-w-0 flex flex-col bg-cards rounded-xl border border-border/70 shadow-sm hover:shadow-md hover:border-border transition-all duration-300 group overflow-hidden">
@@ -31,8 +36,14 @@ function ProductCard({ product }) {
           </p>
           <button
             type="button"
-            aria-label={`Add ${product.name} to cart`}
-            className="shrink-0 bg-primary text-light p-2 rounded-lg hover:bg-primary-hover transition-all duration-200 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            disabled={isOutOfStock}
+            aria-label={
+              isOutOfStock
+                ? `${product.name} is out of stock`
+                : `Add ${product.name} to cart`
+            }
+            onClick={() => addItem(product)}
+            className="shrink-0 bg-primary text-light p-2 rounded-lg hover:bg-primary-hover transition-all duration-200 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ShoppingBagIcon
               className="size-4 sm:size-4.5"
