@@ -37,7 +37,10 @@ function CartPages() {
             </button>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
-            <ul aria-label="Cart items" className="flex flex-col gap-3 sm:gap-4">
+            <ul
+              aria-label="Cart items"
+              className="flex flex-col gap-3 sm:gap-4"
+            >
               {items.map((item) => (
                 <CartItem
                   key={item.id}
