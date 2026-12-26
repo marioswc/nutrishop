@@ -9,7 +9,7 @@ function ProductFilter({ selectedCategory, onSelectCategory }) {
   return (
     <div>
       {isLoading && <ProductFilterSkeleton />}
-      {error && <p className="text-red-600">{error}</p>}
+      {error && <p className="text-red-800">{error}</p>}
       {!isLoading && !error && (
         <div className="my-2 grid auto-rows-fr grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-6">
           {categories.map((category) => {

@@ -84,7 +84,7 @@ function CatalogPages({ search }) {
         onSelectCategory={handleSelectCategory}
       />
       {isLoading && <ProductGridSkeleton />}
-      {error && <p className="text-red-600">{error}</p>}
+      {error && <p className="text-red-800">{error}</p>}
       {!isLoading && !error && (
         <>
           <ProductGrid products={products} />

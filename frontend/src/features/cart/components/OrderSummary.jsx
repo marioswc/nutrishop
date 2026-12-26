@@ -48,7 +48,7 @@ function OrderSummary({ totalPrice }) {
 
       <Link
         to="/"
-        className="w-full inline-flex items-center justify-center gap-1.5 text-sm text-main/80 hover:text-primary transition-colors py-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="w-full inline-flex items-center justify-center gap-1.5 text-sm text-help hover:text-primary transition-colors py-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <MoveLeft
           className="size-4 shrink-0"

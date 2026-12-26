@@ -17,10 +17,7 @@ function CartBtn() {
         aria-hidden="true"
       />
       {totalItems > 0 && (
-        <span
-          className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 flex items-center justify-center rounded-full bg-primary text-light text-[11px] font-bold
-        leading-none tabular-nums"
-        >
+        <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 flex items-center justify-center rounded-full bg-secondary text-main text-[11px] font-bold leading-none tabular-nums">
           {totalItems > 99 ? "99+" : totalItems}
         </span>
       )}

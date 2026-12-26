@@ -69,7 +69,7 @@ function CartItem({ item, onUpdateQuantity, onRemove }) {
             type="button"
             onClick={() => onRemove(item.id)}
             aria-label={`Remove ${item.name} from cart`}
-            className="p-2 rounded-lg text-help inline-flex items-center justify-center hover:bg-red-50 hover:text-red-600 transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="p-2 rounded-lg text-help inline-flex items-center justify-center hover:bg-red-50 hover:text-red-800 transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <Trash2
               className="size-4 sm:size-4.5"

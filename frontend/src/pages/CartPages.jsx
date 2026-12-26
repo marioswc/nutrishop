@@ -26,7 +26,7 @@ function CartPages() {
             <button
               type="button"
               onClick={() => clearCart()}
-              className="shrink-0 inline-flex items-center justify-center gap-1.5 bg-cards border border-border/80 shadow-xs text-help text-xs sm:text-sm font-medium px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl hover:border-red-200 hover:bg-red-50 hover:text-red-600 transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 bg-cards border border-border/80 shadow-xs text-help text-xs sm:text-sm font-medium px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl hover:border-red-200 hover:bg-red-50 hover:text-red-800 transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Trash2
                 className="size-3.5 sm:size-4 shrink-0"

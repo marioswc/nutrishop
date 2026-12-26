@@ -6,20 +6,21 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Outfit Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  --color-primary: #2B3FE8;
-  --color-primary-hover: #1C2BB5;
-  --color-secondary: #C6F432;
-  --color-skeleton: #E6E7ED;
+  --color-primary: #1C1C1C;
+  --color-primary-hover: #333333;
+  --color-secondary: #FF855E;
+  --color-accent: #FF6B3D;
+  --color-skeleton: #E2DFDA;
 
-  --color-page: #F3F5FE;
+  --color-page: #F0EEEB;
   --color-header: #FFFFFF;
   --color-cards: #FFFFFF;
-  --color-btn-secondary: #E6E9FD;
+  --color-btn-secondary: #E4E1DC;
 
-  --color-border: #D5D9F2;
+  --color-border: #D4D0C9;
 
-  --color-main: #101436;
-  --color-help: #5A5F7E;
+  --color-main: #1C1C1C;
+  --color-help: #454340;
   --color-light: #FFFFFF;
 }
 
@@ -27,7 +28,7 @@
 
   html {
     scrollbar-width: thin;
-    scrollbar-color: #A7AEDC transparent;
+    scrollbar-color: #B8B3AA transparent;
     scrollbar-gutter: stable;
   }
 
@@ -68,12 +69,12 @@
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #A7AEDC;
+      background: #B8B3AA;
       border-radius: 999px;
     }
 
     ::-webkit-scrollbar-thumb:hover {
-      background: var(--color-primary);
+      background: var(--color-accent);
     }
   }
 }
