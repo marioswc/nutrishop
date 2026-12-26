@@ -28,12 +28,15 @@ function ProductError({
           {message}
         </p>
       </div>
-      <Link
-        to="/"
-        className={`mt-1 items-center justify-center bg-primary text-light font-display font-semibold text-sm sm:text-base px-6 py-2.5 rounded-xl hover:bg-primary-hover transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${!showBack ? "hidden" : "inline-flex"}`}
-      >
-        Back to home
-      </Link>
+
+      {showBack && (
+        <Link
+          to="/"
+          className="mt-1 inline-flex items-center justify-center bg-primary text-light font-display font-semibold text-sm sm:text-base px-6 py-2.5 rounded-xl hover:bg-primary-hover transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          Back to home
+        </Link>
+      )}
 
       {children}
     </div>

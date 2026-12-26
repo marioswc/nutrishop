@@ -1,6 +1,7 @@
 import { CircleExclamationPoint, PackageX } from "lucide-react";
 import { useParams } from "react-router";
 import ProductDetail from "#/features/products/components/ProductDetail.jsx";
+import ProductDetailSkeleton from "#/features/products/components/ProductDetailSkeleton.jsx";
 import ProductError from "#/features/products/components/ProductError.jsx";
 import { useProduct } from "#/features/products/hooks/useProduct.js";
 
@@ -8,8 +9,13 @@ function ProductPages() {
   const { id } = useParams();
   const { product, isLoading, error } = useProduct(id);
 
-  if (isLoading)
-    return <p className="text-center py-12 text-help">Loading...</p>;
+  if (isLoading) {
+    return (
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 flex flex-col">
+        <ProductDetailSkeleton />
+      </section>
+    );
+  }
 
   if (error) {
     return (
@@ -24,6 +30,7 @@ function ProductPages() {
   if (!product) {
     return (
       <ProductError
+        showBack={true}
         icon={PackageX}
         title="Product not found"
         message="The product you're looking for doesn't exist."
