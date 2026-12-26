@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router";
 import Footer from "#/components/layout/Footer.jsx";
 import Header from "#/components/layout/Header.jsx";
 import Main from "#/components/layout/Main.jsx";
 
 function App() {
-  const [search, setSearch] = useState("");
+  const [searchParams] = useSearchParams();
+  const [search, setSearch] = useState(() => searchParams.get("name") || "");
   return (
     <div className="min-h-dvh flex flex-col">
       <Header search={search} onSearch={setSearch} />
