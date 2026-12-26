@@ -1,12 +1,13 @@
 import { ShoppingBag } from "lucide-react";
+import { Link } from "react-router";
 import { useCart } from "../hooks/useCart.js";
 
 function CartBtn() {
   const { totalItems } = useCart();
 
   return (
-    <button
-      type="button"
+    <Link
+      to="/cart"
       aria-label={`Open cart, ${totalItems} items`}
       className="relative shrink-0 bg-btn-secondary text-main p-2 rounded-md hover:bg-primary hover:text-light transition-all duration-300 ease-linear active:scale-85"
     >
@@ -23,7 +24,7 @@ function CartBtn() {
           {totalItems > 99 ? "99+" : totalItems}
         </span>
       )}
-    </button>
+    </Link>
   );
 }
 
