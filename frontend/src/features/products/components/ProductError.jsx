@@ -1,29 +1,41 @@
 import { TriangleAlert } from "lucide-react";
+import { Link } from "react-router";
 
-function ProductError() {
+function ProductError({
+  icon: Icon = TriangleAlert,
+  title = "Something went wrong",
+  showBack = false,
+  message = "An unexpected error occurred. Please try again later.",
+  children,
+}) {
   return (
     <div
       role="alert"
-      className="flex-1 flex flex-col items-center justify-center text-center gap-4 py-8"
+      className="flex-1 flex flex-col items-center justify-center text-center gap-4 py-8 px-4"
     >
       <div
         aria-hidden="true"
         className="size-20 sm:size-24 rounded-full bg-btn-secondary flex items-center justify-center"
       >
-        <TriangleAlert
-          className="size-9 sm:size-10 text-main"
-          strokeWidth={1.75}
-        />
+        <Icon className="size-9 sm:size-10 text-main" strokeWidth={1.75} />
       </div>
 
       <div className="space-y-1.5 max-w-md">
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-main">
-          We couldn&apos;t load the products
+          {title}
         </h1>
-        <p className="text-help text-sm sm:text-base">
-          Please check your internet connection and try again.
+        <p className="text-help text-sm sm:text-base first-letter:uppercase">
+          {message}
         </p>
       </div>
+      <Link
+        to="/"
+        className={`mt-1 items-center justify-center bg-primary text-light font-display font-semibold text-sm sm:text-base px-6 py-2.5 rounded-xl hover:bg-primary-hover transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${!showBack ? "hidden" : "inline-flex"}`}
+      >
+        Back to home
+      </Link>
+
+      {children}
     </div>
   );
 }
