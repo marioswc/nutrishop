@@ -81,7 +81,7 @@ function CatalogPages({ search }) {
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 flex flex-col">
       {error ? (
-        <ProductError />
+        <ProductError title={"Error loading the products"} message={error} />
       ) : (
         <>
           <ProductFilter
