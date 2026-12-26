@@ -24,10 +24,12 @@ try {
 		for (const prod of cat.products) {
 			const { rowCount } = await client.query(
 				`INSERT INTO products (name, description, price, stock, category_id, image)
-				 SELECT $1, $2, $3, $4, $5, $6
-				 WHERE NOT EXISTS (
-				 	SELECT 1 FROM products WHERE name = $7 AND category_id = $8
-				 )`,
+				 VALUES ($1, $2, $3, $4, $5, $6)
+				 ON CONFLICT (name, category_id) DO UPDATE SET
+				 	description = EXCLUDED.description,
+				 	price = EXCLUDED.price,
+				 	stock = EXCLUDED.stock,
+				 	image = EXCLUDED.image`,
 				[
 					prod.name,
 					prod.description,
@@ -35,8 +37,6 @@ try {
 					prod.stock,
 					categoryId,
 					prod.image,
-					prod.name,
-					categoryId,
 				],
 			);
 			productCount += rowCount;

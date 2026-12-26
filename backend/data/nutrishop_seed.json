@@ -8,28 +8,112 @@
 				"description": "Double Rich Chocolate whey protein blend with 24g of protein and 5.5g of BCAAs per serving. Ideal for daily muscle recovery.",
 				"price": 74.99,
 				"stock": 25,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Gold+Standard+Whey"
+				"image": "/images/products/protein-whey-gold.jpg"
 			},
 			{
 				"name": "Dymatize ISO100 Hydrolyzed Whey Isolate (5 lb)",
 				"description": "Gourmet Vanilla fast-digesting hydrolyzed whey protein isolate, low in carbs and fat for lean muscle support.",
 				"price": 89.99,
 				"stock": 18,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=ISO100+Hydrolyzed"
+				"image": "/images/products/protein-iso-blue.jpg"
 			},
 			{
 				"name": "Orgain Organic Plant-Based Protein (2 lb)",
 				"description": "Creamy Chocolate Fudge organic pea, brown rice, and chia seed protein blend. Dairy-free and gluten-free.",
 				"price": 34.99,
 				"stock": 30,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Orgain+Plant+Protein"
+				"image": "/images/products/protein-plant-organic.jpg"
 			},
 			{
 				"name": "Optimum Nutrition 100% Micellar Casein (4 lb)",
 				"description": "Chocolate Supreme slow-digesting protein ideal for nighttime use to support overnight muscle protein synthesis.",
 				"price": 64.99,
 				"stock": 12,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Micellar+Casein"
+				"image": "/images/products/protein-casein-night.jpg"
+			},
+			{
+				"name": "Optimum Nutrition Gold Standard 100% Whey (2 lb)",
+				"description": "Extreme Milk Chocolate fast-mixing whey isolate and concentrate formula delivering 24g protein per scoop.",
+				"price": 36.99,
+				"stock": 34,
+				"image": "/images/products/protein-whey-gold.jpg"
+			},
+			{
+				"name": "Dymatize ISO100 Hydrolyzed Whey Isolate (1.6 lb)",
+				"description": "Fruity Pebbles ultra-pure hydrolyzed whey protein isolate with 25g protein and less than 1g sugar per serving.",
+				"price": 39.99,
+				"stock": 22,
+				"image": "/images/products/protein-iso-blue.jpg"
+			},
+			{
+				"name": "Vega Sport Premium Plant Protein (1.8 lb)",
+				"description": "Mocha vegan sports recovery protein with 30g complete plant protein, 5g BCAAs, and tart cherry extract.",
+				"price": 46.99,
+				"stock": 19,
+				"image": "/images/products/protein-plant-organic.jpg"
+			},
+			{
+				"name": "Dymatize Elite 100% Micellar Casein (4 lb)",
+				"description": "Smooth Vanilla sustained-release micellar casein providing 25g protein over 7+ hours of overnight recovery.",
+				"price": 62.99,
+				"stock": 15,
+				"image": "/images/products/protein-casein-night.jpg"
+			},
+			{
+				"name": "MuscleTech Nitro-Tech Whey Protein (4 lb)",
+				"description": "Milk Chocolate whey peptide and isolate formula enhanced with 3g creatine monohydrate for lean strength gains.",
+				"price": 59.99,
+				"stock": 27,
+				"image": "/images/products/protein-whey-gold.jpg"
+			},
+			{
+				"name": "Transparent Labs 100% Grass-Fed Whey Isolate (2 lb)",
+				"description": "Salted Caramel naturally sweetened grass-fed whey protein isolate with 28g protein and zero artificial additives.",
+				"price": 54.99,
+				"stock": 14,
+				"image": "/images/products/protein-iso-blue.jpg"
+			},
+			{
+				"name": "BSN Syntha-6 Whey Protein Powder (5 lb)",
+				"description": "Chocolate Milkshake ultra-premium protein matrix with 22g protein and rich milkshake taste for anytime shakes.",
+				"price": 69.99,
+				"stock": 21,
+				"image": "/images/products/protein-whey-gold.jpg"
+			},
+			{
+				"name": "Ghost Whey Protein Chips Ahoy (2 lb)",
+				"description": "Authentic cookie pieces blended with 25g full-disclosure whey isolate, concentrate, and hydrolysate.",
+				"price": 44.99,
+				"stock": 17,
+				"image": "/images/products/protein-iso-blue.jpg"
+			},
+			{
+				"name": "Garden of Life Sport Organic Plant Protein (1.8 lb)",
+				"description": "Smooth Vanilla USDA organic vegan protein delivering 30g complete plant protein and 5.5g BCAAs.",
+				"price": 45.99,
+				"stock": 20,
+				"image": "/images/products/protein-plant-organic.jpg"
+			},
+			{
+				"name": "Rule 1 R1 Casein Slow-Release Protein (4 lb)",
+				"description": "Cookies & Creme 100% micellar casein delivering 25g slow-digesting protein for overnight muscle repair.",
+				"price": 61.99,
+				"stock": 13,
+				"image": "/images/products/protein-casein-night.jpg"
+			},
+			{
+				"name": "Isopure Zero Carb Whey Protein Isolate (3 lb)",
+				"description": "Creamy Vanilla 100% pure whey isolate with 25g protein, zero carbs, and added vitamins and minerals.",
+				"price": 67.99,
+				"stock": 16,
+				"image": "/images/products/protein-iso-blue.jpg"
+			},
+			{
+				"name": "PEScience Select Protein Blend (2 lb)",
+				"description": "Snickerdoodle whey and casein synergistic protein blend engineered for superior muscle protein synthesis.",
+				"price": 39.99,
+				"stock": 23,
+				"image": "/images/products/protein-whey-gold.jpg"
 			}
 		]
 	},
@@ -42,21 +126,112 @@
 				"description": "Unflavored 100% pure micronized creatine monohydrate for easy mixing. 5g per serving, 60 servings.",
 				"price": 24.99,
 				"stock": 40,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=ON+Creatine+300g"
+				"image": "/images/products/creatine-monohydrate-black.jpg"
 			},
 			{
 				"name": "Thorne Creatine Monohydrate (450 g)",
 				"description": "Unflavored NSF Certified for Sport creatine monohydrate engineered for maximum purity and absorption. 90 servings.",
 				"price": 42.0,
 				"stock": 22,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Thorne+Creatine"
+				"image": "/images/products/creatine-monohydrate-black.jpg"
 			},
 			{
 				"name": "MuscleTech Platinum 100% Creatine (400 g)",
 				"description": "Unflavored ultra-pure micronized creatine monohydrate supporting strength gains and lean muscle volume. 80 servings.",
 				"price": 26.99,
 				"stock": 35,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Platinum+Creatine"
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "Nutricost Micronized Creatine Monohydrate (500 g)",
+				"description": "Unflavored value-size pure micronized creatine powder for daily ATP replenishment. 100 servings.",
+				"price": 22.95,
+				"stock": 48,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "Transparent Labs Creatine HMB (30 Servings)",
+				"description": "Blue Raspberry creatine monohydrate combined with 1.5g HMB and BioPerine to enhance strength and reduce breakdown.",
+				"price": 49.99,
+				"stock": 16,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "BulkSupplements Pure Creatine Monohydrate (1 kg)",
+				"description": "Unflavored lab-tested micronized creatine powder ideal for long-term training blocks. 200 servings.",
+				"price": 34.99,
+				"stock": 29,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "Dymatize Creatine Micronized (300 g)",
+				"description": "Unflavored fine-mesh creatine monohydrate designed for effortless solubility in shakes or water. 60 servings.",
+				"price": 25.49,
+				"stock": 31,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "NOW Sports Creatine Monohydrate Pure Powder (600 g)",
+				"description": "Informed-Sport certified pure creatine monohydrate with zero fillers or additives. 120 servings.",
+				"price": 28.99,
+				"stock": 24,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "Ghost Size Muscle Builder Creatine (30 Servings)",
+				"description": "Natty Unflavored full-dose creatine and betaine performance formula for explosive power output.",
+				"price": 39.99,
+				"stock": 13,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "Momentous Creatine Creapure (450 g)",
+				"description": "German-sourced Creapure monohydrate certified by NSF for Sport, supporting cognitive and athletic performance.",
+				"price": 44.95,
+				"stock": 0,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "Animal Micronized Creatine Powder (500 g)",
+				"description": "Unflavored fast-absorbing micronized creatine monohydrate supporting strength, endurance, and lean mass.",
+				"price": 29.95,
+				"stock": 33,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "Kaged Creatine HCl Powder (75 Servings)",
+				"description": "Lemon Lime concentrated creatine hydrochloride designed for ultra-high solubility with no loading phase.",
+				"price": 27.99,
+				"stock": 26,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "Cellucor COR-Performance Creatine (360 g)",
+				"description": "Unflavored micronized creatine monohydrate supporting explosive lifts and quicker between-set recovery.",
+				"price": 23.99,
+				"stock": 38,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "PEScience TruCreatine+ Powder (30 Servings)",
+				"description": "Unflavored micronized Creapure creatine paired with 150mg elevATP to boost endogenous ATP production.",
+				"price": 24.99,
+				"stock": 22,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "Jacked Factory Growth Surge Creatine (30 Servings)",
+				"description": "Blue Raspberry post-workout creatine, betaine anhydrous, and L-carnitine L-tartrate recovery stack.",
+				"price": 32.99,
+				"stock": 19,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
+			},
+			{
+				"name": "Universal Nutrition Creatine Powder (500 g)",
+				"description": "Unflavored pharmaceutical-grade Creapure monohydrate trusted by strength athletes worldwide.",
+				"price": 28.49,
+				"stock": 30,
+				"image": "/images/products/creatine-monohydrate-black.jpg"
 			}
 		]
 	},
@@ -69,21 +244,112 @@
 				"description": "Fruit Punch classic pre-workout with 150mg caffeine, beta-alanine, and arginine for explosive training energy.",
 				"price": 29.99,
 				"stock": 28,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=C4+Original"
+				"image": "/images/products/preworkout-red.jpg"
 			},
 			{
 				"name": "Insane Labz Psychotic Pre-Workout (35 Servings)",
 				"description": "Blue Raspberry high-stimulant formula for experienced lifters focused on sustained energy and mental focus.",
 				"price": 36.99,
 				"stock": 14,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Psychotic+Pre"
+				"image": "/images/products/preworkout-blue.jpg"
 			},
 			{
 				"name": "Ghost Legend Pre-Workout (30 Servings)",
 				"description": "Sour Watermelon transparent-label pre-workout with L-citrulline, beta-alanine, and natural caffeine.",
 				"price": 44.99,
 				"stock": 10,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Ghost+Legend"
+				"image": "/images/products/preworkout-red.jpg"
+			},
+			{
+				"name": "Gorilla Mode Pre-Workout (40 Servings)",
+				"description": "Bombsicle heavy-dosed pump and focus formula featuring L-citrulline, glycerol, and L-tyrosine.",
+				"price": 49.99,
+				"stock": 17,
+				"image": "/images/products/preworkout-blue.jpg"
+			},
+			{
+				"name": "Optimum Nutrition Gold Standard Pre-Workout (30 Servings)",
+				"description": "Fruit Punch clean energy pre-workout with 175mg natural caffeine, 3g creatine, and 1.5g beta-alanine.",
+				"price": 32.99,
+				"stock": 26,
+				"image": "/images/products/preworkout-red.jpg"
+			},
+			{
+				"name": "Transparent Labs BULK Pre-Workout (30 Servings)",
+				"description": "Blue Raspberry clinically dosed pre-workout with 8g citrulline malate, 4g beta-alanine, and 200mg caffeine.",
+				"price": 48.99,
+				"stock": 19,
+				"image": "/images/products/preworkout-blue.jpg"
+			},
+			{
+				"name": "Bucked Up Woke AF High-Stim Pre-Workout (30 Servings)",
+				"description": "Blood Raz high-intensity energy blend with 333mg caffeine, dendrobium, and citrulline for maximum drive.",
+				"price": 54.99,
+				"stock": 11,
+				"image": "/images/products/preworkout-red.jpg"
+			},
+			{
+				"name": "Ryse Loaded Pre-Workout (30 Servings)",
+				"description": "Ring Pop Berry balanced pre-workout with 4.5g L-citrulline, 3.5g beta-alanine, and sustained-release caffeine.",
+				"price": 42.99,
+				"stock": 21,
+				"image": "/images/products/preworkout-blue.jpg"
+			},
+			{
+				"name": "Cellucor C4 Ripped Sport Pre-Workout (30 Servings)",
+				"description": "Arctic Snow Cone dual-action energy and conditioning pre-workout with L-carnitine and green coffee bean.",
+				"price": 33.99,
+				"stock": 23,
+				"image": "/images/products/preworkout-red.jpg"
+			},
+			{
+				"name": "Alani Nu Pre-Workout (30 Servings)",
+				"description": "Hawaiian Shaved Ice crisp and smooth pre-workout with 200mg caffeine, L-theanine, and 6g L-citrulline.",
+				"price": 39.99,
+				"stock": 18,
+				"image": "/images/products/preworkout-blue.jpg"
+			},
+			{
+				"name": "Kaged Pre-Kaged Elite Pre-Workout (20 Servings)",
+				"description": "Fruit Punch all-in-one high-performance pre-workout with 10g L-citrulline, 5g creatine, and 388mg caffeine.",
+				"price": 59.99,
+				"stock": 12,
+				"image": "/images/products/preworkout-red.jpg"
+			},
+			{
+				"name": "BSN N.O.-XPLODE Pre-Workout (30 Servings)",
+				"description": "Blue Raz iconic pre-workout igniter delivering 275mg caffeine, beta-alanine, and vascular pump support.",
+				"price": 34.99,
+				"stock": 24,
+				"image": "/images/products/preworkout-blue.jpg"
+			},
+			{
+				"name": "PEScience Prolific Pre-Workout (40 Servings)",
+				"description": "Raspberry Lemonade mind-muscle focus formula with 6g L-citrulline, Cognizin citicoline, and dual caffeine.",
+				"price": 36.99,
+				"stock": 20,
+				"image": "/images/products/preworkout-red.jpg"
+			},
+			{
+				"name": "Jacked Factory NITROSURGE Pre-Workout (30 Servings)",
+				"description": "Blue Raspberry clean nitric oxide booster with L-citrulline, betaine, and 180mg smooth energy caffeine.",
+				"price": 29.99,
+				"stock": 31,
+				"image": "/images/products/preworkout-blue.jpg"
+			},
+			{
+				"name": "Raw Nutrition Thavage Pre-Workout (40 Servings)",
+				"description": "Rocket Candy championship formula with L-citrulline, betaine, alpha-GPC, and bitter orange extract.",
+				"price": 49.99,
+				"stock": 15,
+				"image": "/images/products/preworkout-red.jpg"
+			},
+			{
+				"name": "Legion Pulse Pre-Workout (20 Servings)",
+				"description": "Blue Raspberry naturally sweetened pre-workout with 8g citrulline malate, 3.6g beta-alanine, and L-theanine.",
+				"price": 44.99,
+				"stock": 19,
+				"image": "/images/products/preworkout-blue.jpg"
 			}
 		]
 	},
@@ -96,14 +362,112 @@
 				"description": "Mango Madness intra-workout formula with 7g of BCAAs in a 2:1:1 ratio and hydrating electrolytes.",
 				"price": 27.99,
 				"stock": 20,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=XTEND+BCAA"
+				"image": "/images/products/bcaa-glutamine-black.jpg"
 			},
 			{
 				"name": "Nutricost L-Glutamine Powder (500 g)",
 				"description": "Unflavored pure L-Glutamine powder to support post-workout muscle recovery and gut health. 100 servings.",
 				"price": 21.95,
 				"stock": 27,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=L-Glutamine"
+				"image": "/images/products/amino-essential-red.jpg"
+			},
+			{
+				"name": "Optimum Nutrition Essential AmiN.O. Energy (30 Servings)",
+				"description": "Fruit Fusion 5g micronized amino acids paired with 100mg green tea caffeine for anytime energy and recovery.",
+				"price": 24.99,
+				"stock": 33,
+				"image": "/images/products/amino-essential-red.jpg"
+			},
+			{
+				"name": "Sascha Fitness BCAA + Glutamine (25 Servings)",
+				"description": "Watermelon complete recovery powder with 4:1:1 BCAAs, L-glutamine, HMB, and L-carnitine. Naturally sweetened.",
+				"price": 42.99,
+				"stock": 16,
+				"image": "/images/products/bcaa-glutamine-black.jpg"
+			},
+			{
+				"name": "Ghost Amino EAA + BCAA (30 Servings)",
+				"description": "Sonic Cherry Limeade full-spectrum essential amino acids with hydration complex and AstraGin absorption support.",
+				"price": 39.99,
+				"stock": 19,
+				"image": "/images/products/amino-essential-red.jpg"
+			},
+			{
+				"name": "Optimum Nutrition Instantized BCAA 5000 (345 g)",
+				"description": "Fruit Punch pure 2:1:1 branched-chain amino acids supporting lean mass preservation during intense training.",
+				"price": 29.99,
+				"stock": 25,
+				"image": "/images/products/bcaa-glutamine-black.jpg"
+			},
+			{
+				"name": "Kaged Muscle Hydra-Charge + Electrolytes (60 Servings)",
+				"description": "Fruit Punch antioxidant and 5-electrolyte hydration mix with taurine to stack with aminos or creatine.",
+				"price": 26.99,
+				"stock": 28,
+				"image": "/images/products/amino-essential-red.jpg"
+			},
+			{
+				"name": "MuscleTech Amino Build Next Gen (40 Servings)",
+				"description": "Tropical Twist clinically dosed 8g BCAA formula with betaine and coconut water electrolytes.",
+				"price": 31.99,
+				"stock": 21,
+				"image": "/images/products/bcaa-glutamine-black.jpg"
+			},
+			{
+				"name": "Transparent Labs Intra-Workout EAA (30 Servings)",
+				"description": "Strawberry Lemonade all 9 essential amino acids with coconut water powder and zero artificial dyes.",
+				"price": 44.99,
+				"stock": 14,
+				"image": "/images/products/amino-essential-red.jpg"
+			},
+			{
+				"name": "Dymatize All9 Amino Complete EAA (30 Servings)",
+				"description": "Juicy Watermelon 10g complete EAA blend with 7.2g BCAAs and B-vitamins to fuel muscle protein synthesis.",
+				"price": 34.99,
+				"stock": 22,
+				"image": "/images/products/bcaa-glutamine-black.jpg"
+			},
+			{
+				"name": "BSN Amino X Endurance & Recovery (30 Servings)",
+				"description": "Fruit Punch effervescent 10g micronized amino acid formula with vitamin D for intra-workout endurance.",
+				"price": 24.99,
+				"stock": 29,
+				"image": "/images/products/amino-essential-red.jpg"
+			},
+			{
+				"name": "Evlution Nutrition BCAA Energy (30 Servings)",
+				"description": "Watermelon 5g 2:1:1 BCAAs paired with natural green coffee and green tea caffeine for clean stamina.",
+				"price": 23.99,
+				"stock": 26,
+				"image": "/images/products/bcaa-glutamine-black.jpg"
+			},
+			{
+				"name": "NOW Sports Branched-Chain Amino Acid Powder (340 g)",
+				"description": "Unflavored pure pharmaceutical-grade L-leucine, L-isoleucine, and L-valine for flexible stacking.",
+				"price": 28.99,
+				"stock": 18,
+				"image": "/images/products/amino-essential-red.jpg"
+			},
+			{
+				"name": "Rule 1 R1 Essential Amino 9 (30 Servings)",
+				"description": "Strawberry Kiwi 7.5g all-nine essential amino acids plus 500mg electrolyte complex for hydration.",
+				"price": 29.99,
+				"stock": 24,
+				"image": "/images/products/bcaa-glutamine-black.jpg"
+			},
+			{
+				"name": "Thorne Amino Complex Berry (30 Servings)",
+				"description": "NSF Certified for Sport clinically researched EAA ratio supporting lean muscle mass and post-session recovery.",
+				"price": 46.0,
+				"stock": 14,
+				"image": "/images/products/amino-essential-red.jpg"
+			},
+			{
+				"name": "Animal Juiced Aminos Recovery Blend (30 Servings)",
+				"description": "Grape 6g instantized BCAAs and EAAs reinforced with L-glutamine and citrulline malate.",
+				"price": 32.95,
+				"stock": 17,
+				"image": "/images/products/bcaa-glutamine-black.jpg"
 			}
 		]
 	},
@@ -116,21 +480,112 @@
 				"description": "Concentrated molecularly distilled fish oil delivering 500mg EPA and 250mg DHA per softgel.",
 				"price": 22.99,
 				"stock": 32,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Ultra+Omega+3"
+				"image": "/images/products/omega3-softgels.jpg"
 			},
 			{
 				"name": "NOW Foods Magnesium Citrate 400 mg (120 Capsules)",
 				"description": "Highly bioavailable magnesium supporting muscle function, nervous system health, and sleep quality.",
 				"price": 16.99,
 				"stock": 45,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Magnesium+Citrate"
+				"image": "/images/products/magnesium-citrate.jpg"
 			},
 			{
 				"name": "Optimum Nutrition Opti-Men Multivitamin (90 Tablets)",
 				"description": "Comprehensive daily multivitamin complex with amino acids and botanical extracts for active men.",
 				"price": 32.99,
 				"stock": 19,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Opti-Men"
+				"image": "/images/products/multivitamin-gold.jpg"
+			},
+			{
+				"name": "Optimum Nutrition Opti-Women Multivitamin (120 Capsules)",
+				"description": "40 active ingredients including iron, folic acid, and antioxidants tailored for active women.",
+				"price": 27.99,
+				"stock": 24,
+				"image": "/images/products/multivitamin-gold.jpg"
+			},
+			{
+				"name": "Nordic Naturals Ultimate Omega (120 Softgels)",
+				"description": "Lemon-flavored wild-caught fish oil offering 1280mg total omega-3s for heart, brain, and joint health.",
+				"price": 44.95,
+				"stock": 20,
+				"image": "/images/products/omega3-softgels.jpg"
+			},
+			{
+				"name": "Thorne Magnesium Bisglycinate (60 Servings)",
+				"description": "Chelated gentle magnesium formula promoting restful sleep, relaxation, and muscular recovery.",
+				"price": 38.0,
+				"stock": 26,
+				"image": "/images/products/magnesium-citrate.jpg"
+			},
+			{
+				"name": "NOW Foods Vitamin D3 + K2 (120 Veg Capsules)",
+				"description": "Synergistic 1000 IU Vitamin D3 and 45 mcg Vitamin K2 supporting bone density and cardiovascular health.",
+				"price": 14.99,
+				"stock": 50,
+				"image": "/images/products/multivitamin-gold.jpg"
+			},
+			{
+				"name": "Sports Research Triple Strength Omega-3 (90 Softgels)",
+				"description": "Wild Alaskan pollock fish oil with 1055mg omega-3 per single softgel. IFOS 5-star certified.",
+				"price": 31.95,
+				"stock": 29,
+				"image": "/images/products/omega3-softgels.jpg"
+			},
+			{
+				"name": "Nutricost Zinc Picolinate 50 mg (120 Capsules)",
+				"description": "Highly absorbable zinc supporting immune defense, hormone balance, and daily athletic recovery.",
+				"price": 13.95,
+				"stock": 42,
+				"image": "/images/products/magnesium-citrate.jpg"
+			},
+			{
+				"name": "NOW Foods Ashwagandha KSM-66 450 mg (90 Capsules)",
+				"description": "Standardized adaptogenic root extract supporting stress resilience, recovery, and healthy cortisol balance.",
+				"price": 18.99,
+				"stock": 31,
+				"image": "/images/products/multivitamin-gold.jpg"
+			},
+			{
+				"name": "Thorne Basic Nutrients 2/Day Multivitamin (60 Capsules)",
+				"description": "Comprehensive bioavailable daily multivitamin with methylated B-vitamins and chelated trace minerals.",
+				"price": 34.0,
+				"stock": 23,
+				"image": "/images/products/multivitamin-gold.jpg"
+			},
+			{
+				"name": "Carlson Super Omega-3 Gems (100 Softgels)",
+				"description": "Norwegian wild-caught fish oil delivering 1200mg omega-3s per serving, tested for freshness and purity.",
+				"price": 29.99,
+				"stock": 27,
+				"image": "/images/products/omega3-softgels.jpg"
+			},
+			{
+				"name": "Doctor's Best High Absorption Magnesium (120 Tablets)",
+				"description": "Chelated magnesium lysinate glycinate formulated for gentle digestion and superior muscle relaxation.",
+				"price": 17.49,
+				"stock": 39,
+				"image": "/images/products/magnesium-citrate.jpg"
+			},
+			{
+				"name": "Optimum Nutrition ZMA Nighttime Recovery (90 Capsules)",
+				"description": "Precision blend of zinc, magnesium aspartate, and vitamin B6 designed for deep sleep and strength recovery.",
+				"price": 21.99,
+				"stock": 28,
+				"image": "/images/products/magnesium-citrate.jpg"
+			},
+			{
+				"name": "Animal Pak Daily Multivitamin Pack (44 Packs)",
+				"description": "Complete athletic training vitamin, mineral, antioxidant, and digestive enzyme foundation pack.",
+				"price": 39.95,
+				"stock": 15,
+				"image": "/images/products/multivitamin-gold.jpg"
+			},
+			{
+				"name": "NOW Foods Vitamin C-1000 Sustained Release (100 Tablets)",
+				"description": "High-potency antioxidant vitamin C with rose hips supporting immune defense and collagen synthesis.",
+				"price": 11.99,
+				"stock": 46,
+				"image": "/images/products/omega3-softgels.jpg"
 			}
 		]
 	},
@@ -143,21 +598,112 @@
 				"description": "Box of 12 high-protein bars with 20g of protein, high fiber, and less than 1g of sugar per bar.",
 				"price": 31.99,
 				"stock": 16,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Quest+Bars+12pk"
+				"image": "/images/products/protein-plant-organic.jpg"
 			},
 			{
 				"name": "BlenderBottle Classic V2 Shaker (28 oz)",
 				"description": "Matte Black BPA-free shaker bottle with stainless steel BlenderBall whisk and leak-proof flip cap.",
 				"price": 12.99,
 				"stock": 50,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Shaker+28oz"
+				"image": "/images/products/shaker-bottle-black.jpg"
 			},
 			{
 				"name": "Harbinger Padded Lifting Straps (1 Pair)",
 				"description": "Heavy-duty cotton straps with neoprene wrist padding to improve grip on rows, pulls, and deadlifts.",
 				"price": 15.99,
 				"stock": 0,
-				"image": "https://placehold.co/600x600/111111/ffffff?text=Lifting+Straps"
+				"image": "/images/products/lifting-straps-black.jpg"
+			},
+			{
+				"name": "Barebells Protein Bar Caramel Cashew (12-Pack)",
+				"description": "Soft candy-bar texture with 20g of protein and no added sugar for a guilt-free post-workout snack.",
+				"price": 34.99,
+				"stock": 22,
+				"image": "/images/products/protein-plant-organic.jpg"
+			},
+			{
+				"name": "BlenderBottle Strada Insulated Shaker (24 oz)",
+				"description": "Double-wall insulated stainless steel shaker keeping shakes ice cold for up to 24 hours with push-button lock.",
+				"price": 27.99,
+				"stock": 28,
+				"image": "/images/products/shaker-bottle-black.jpg"
+			},
+			{
+				"name": "Gymreapers Figure 8 Lifting Straps (1 Pair)",
+				"description": "Reinforced heavy-duty figure-8 deadlift straps engineered for maximum bar security under heavy loads.",
+				"price": 19.99,
+				"stock": 35,
+				"image": "/images/products/lifting-straps-black.jpg"
+			},
+			{
+				"name": "Quest Protein Bar Chocolate Chip Cookie Dough (12-Pack)",
+				"description": "Classic cookie dough high-protein snack bars delivering 21g protein and 14g fiber per bar.",
+				"price": 31.99,
+				"stock": 24,
+				"image": "/images/products/protein-plant-organic.jpg"
+			},
+			{
+				"name": "Ice Shaker Insulated Gym Bottle (26 oz)",
+				"description": "Odor-resistant kitchen-grade stainless steel shaker with silent twist-in agitator and silicone base.",
+				"price": 32.99,
+				"stock": 19,
+				"image": "/images/products/shaker-bottle-black.jpg"
+			},
+			{
+				"name": "Versa Gripps Pro Series Lifting Straps (1 Pair)",
+				"description": "All-in-one grip assist combining hooks, gloves, and wrist wraps for both pushing and pulling movements.",
+				"price": 59.95,
+				"stock": 12,
+				"image": "/images/products/lifting-straps-black.jpg"
+			},
+			{
+				"name": "ONE Protein Bar Birthday Cake (12-Pack)",
+				"description": "Box of 12 gluten-free protein bars with 20g protein and 1g sugar, coated in sweet frosting.",
+				"price": 29.99,
+				"stock": 27,
+				"image": "/images/products/protein-plant-organic.jpg"
+			},
+			{
+				"name": "Grenade Carb Killa Protein Bar Oreo (12-Pack)",
+				"description": "Triple-layered crunchy protein bar with 21g protein and less than 2g sugar for anytime fuel.",
+				"price": 36.99,
+				"stock": 20,
+				"image": "/images/products/protein-plant-organic.jpg"
+			},
+			{
+				"name": "BlenderBottle ProStak System Shaker (22 oz)",
+				"description": "Matte Black shaker with interlocking twist-and-lock powder and pill storage jars attached underneath.",
+				"price": 17.99,
+				"stock": 33,
+				"image": "/images/products/shaker-bottle-black.jpg"
+			},
+			{
+				"name": "Harbinger Red Line Wrist Wraps (1 Pair)",
+				"description": "18-inch competition-grade elastic wrist wraps providing rigid stability for heavy bench and overhead presses.",
+				"price": 16.99,
+				"stock": 30,
+				"image": "/images/products/lifting-straps-black.jpg"
+			},
+			{
+				"name": "Built Puff Protein Bar Brownie Batter (12-Pack)",
+				"description": "Light marshmallow-textured collagen and whey protein bars coated in dark chocolate with 17g protein.",
+				"price": 32.99,
+				"stock": 18,
+				"image": "/images/products/protein-plant-organic.jpg"
+			},
+			{
+				"name": "Helimix Vortex Hexagon Shaker Bottle (28 oz)",
+				"description": "Odor-resistant Tritan vortex shaker bottle that blends protein smoothly with zero wire ball required.",
+				"price": 24.95,
+				"stock": 25,
+				"image": "/images/products/shaker-bottle-black.jpg"
+			},
+			{
+				"name": "Gymreapers 7mm Neoprene Knee Sleeves (1 Pair)",
+				"description": "Reinforced compression knee sleeves providing joint warmth and support during squats and Olympic lifts.",
+				"price": 49.99,
+				"stock": 0,
+				"image": "/images/products/lifting-straps-black.jpg"
 			}
 		]
 	}
