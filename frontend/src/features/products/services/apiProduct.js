@@ -14,3 +14,7 @@ export function getProducts(
 
 	return apiFetch(`/api/products?${params.toString()}`, { signal });
 }
+
+export function getProductById(id, signal) {
+	return apiFetch(`/api/products/${id}`, { signal });
+}

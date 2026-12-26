@@ -1,4 +1,5 @@
 import { ShoppingBagIcon } from "lucide-react";
+import { Link } from "react-router";
 import { useCart } from "#/features/cart/hooks/useCart.js";
 
 function ProductCard({ product }) {
@@ -10,25 +11,28 @@ function ProductCard({ product }) {
 
   return (
     <article className="w-full h-full min-w-0 flex flex-col bg-cards rounded-xl border border-border/70 shadow-sm hover:shadow-md hover:border-border transition-all duration-300 group overflow-hidden">
-      <div className="p-2 pb-0">
-        <div className="aspect-square w-full overflow-hidden rounded-lg bg-cards">
-          <img
-            src={product.image}
-            alt={product.name}
-            draggable="false"
-            loading="lazy"
-            width={600}
-            height={600}
-            decoding="async"
-            className="w-full h-full object-cover group-hover:scale-105 group-hover:-rotate-1 transition-transform duration-300 ease-out"
-          />
+      <Link to={`/products/${product.id}`}>
+        <div className="p-2 pb-0 border-b border-border/70">
+          <div className="aspect-square w-full overflow-hidden rounded-lg bg-cards">
+            <img
+              src={product.image}
+              alt={product.name}
+              draggable="false"
+              loading="lazy"
+              width={600}
+              height={600}
+              decoding="async"
+              className="w-full h-full object-cover group-hover:scale-105 group-hover:-rotate-1 transition-transform duration-300 ease-out"
+            />
+          </div>
         </div>
-      </div>
-
+      </Link>
       <div className="flex flex-1 flex-col gap-2 p-2.5 sm:p-3">
-        <h2 className="font-display text-xs sm:text-sm font-semibold leading-snug text-main line-clamp-2">
-          {product.name}
-        </h2>
+        <Link to={`/products/${product.id}`}>
+          <h2 className="font-display text-xs sm:text-sm font-semibold text-main text-pretty">
+            {product.name}
+          </h2>
+        </Link>
 
         <div className="mt-auto pt-1 flex items-center justify-between gap-1.5">
           <p className="text-main text-base sm:text-lg font-bold font-display tabular-nums">
