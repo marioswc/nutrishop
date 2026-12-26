@@ -24,6 +24,13 @@
 }
 
 @layer base {
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #A7AEDC transparent;
+    scrollbar-gutter: stable;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--color-page);
@@ -48,5 +55,25 @@
 
   button:not(:disabled) {
     cursor: pointer;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #A7AEDC;
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-primary);
+    }
   }
 }
