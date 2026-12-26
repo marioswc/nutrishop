@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router";
 import Pagination from "#/features/products/components/Pagination.jsx";
+import ProductError from "#/features/products/components/ProductError.jsx";
 import ProductFilter from "#/features/products/components/ProductFilter.jsx";
 import ProductGrid from "#/features/products/components/ProductGrid.jsx";
 import ProductGridSkeleton from "#/features/products/components/ProductGridSkeleton.jsx";
@@ -78,17 +79,25 @@ function CatalogPages({ search }) {
   });
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8">
-      <ProductFilter
-        selectedCategory={selectedCategory}
-        onSelectCategory={handleSelectCategory}
-      />
-      {isLoading && <ProductGridSkeleton />}
-      {error && <p className="text-red-800">{error}</p>}
-      {!isLoading && !error && (
+    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 flex flex-col">
+      {error ? (
+        <ProductError />
+      ) : (
         <>
-          <ProductGrid products={products} />
-          <Pagination pagination={pagination} onPageChange={handlePageChange} />
+          <ProductFilter
+            selectedCategory={selectedCategory}
+            onSelectCategory={handleSelectCategory}
+          />
+          {isLoading && <ProductGridSkeleton />}
+          {!isLoading && (
+            <>
+              <ProductGrid products={products} />
+              <Pagination
+                pagination={pagination}
+                onPageChange={handlePageChange}
+              />
+            </>
+          )}
         </>
       )}
     </section>
