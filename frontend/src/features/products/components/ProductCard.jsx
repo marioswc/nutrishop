@@ -11,7 +11,7 @@ function ProductCard({ product }) {
   return (
     <article className="w-full h-full min-w-0 flex flex-col bg-cards rounded-xl border border-border/70 shadow-sm hover:shadow-md hover:border-border transition-all duration-300 group overflow-hidden">
       <div className="p-2 pb-0">
-        <div className="aspect-square w-full overflow-hidden rounded-lg bg-page">
+        <div className="aspect-square w-full overflow-hidden rounded-lg bg-cards">
           <img
             src={product.image}
             alt={product.name}
