@@ -7,7 +7,7 @@ Full-stack e-commerce web application for a sports nutrition and supplements sto
 ## Live Deployment
 
 - **Live API:** `https://nutrishop.onrender.com` — [Health Check](https://nutrishop.onrender.com/health) · [Categories](https://nutrishop.onrender.com/api/categories) · [Products](https://nutrishop.onrender.com/api/products?page=1&limit=10)
-- **Live Frontend:** Deployed on Vercel _([add your production Vercel URL here](https://frontend-three-inky-79.vercel.app/))_
+- **Live Frontend:** Deployed on Vercel _([Frontend](https://frontend-three-inky-79.vercel.app/))_
 
 > **Note:** The backend runs on Render's free tier; the first request after inactivity may take ~30 seconds to wake up.
 
