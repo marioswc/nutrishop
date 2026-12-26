@@ -1,94 +1,71 @@
 # NutriShop
 
-Full-stack web project for **NutriShop**, a sports nutrition and supplements store catalog.
+Full-stack e-commerce web application for a sports nutrition and supplements store, built with **React 19**, **Tailwind CSS v4**, **Express 5**, and **PostgreSQL**.
 
-Includes a production-ready **REST API backend** (categories, products, filtering, pagination, versioned migrations, and automated tests) and a **React + Vite frontend** powered by React Compiler.
+![NutriShop Preview](./docs/images/preview.gif)
 
-## Live API
+## Live Deployment
 
-- **Base URL:** `https://nutrishop.onrender.com`
-- **Health Check:** [GET /health](https://nutrishop.onrender.com/health)
-- **Categories:** [GET /api/categories](https://nutrishop.onrender.com/api/categories)
-- **Products (paginated):** [GET /api/products?page=1&limit=5](https://nutrishop.onrender.com/api/products?page=1&limit=5)
+- **Live API:** `https://nutrishop.onrender.com` — [Health Check](https://nutrishop.onrender.com/health) · [Categories](https://nutrishop.onrender.com/api/categories) · [Products](https://nutrishop.onrender.com/api/products?page=1&limit=10)
+- **Live Frontend:** Deployed on Vercel _([Frontend](https://frontend-three-inky-79.vercel.app/))_
 
-> Note: Hosted on Render's free tier — the first request after inactivity may take ~30 seconds to wake up.
+> **Note:** The backend runs on Render's free tier; the first request after inactivity may take ~30 seconds to wake up.
+
+## Key Features
+
+- **Dynamic Product Catalog (96 products, 6 categories):** Server-side filtering by category, case-insensitive partial search (`ILIKE`), and pagination synced with URL query parameters (`/?category_id=1&name=whey&page=2`).
+- **Debounced Search & Race-Condition Protection:** Custom `useDebounce` hook (350ms) paired with `AbortController` cancellation in data-fetching hooks to prevent stale responses and unnecessary API calls.
+- **Product Detail View (`/products/:id`):** Dynamic routing with React Router, live stock validation, category resolution, dedicated skeleton loader, and retryable error states.
+- **Persistent Shopping Cart (`/cart`):** Global state via React Context (`CartContext`) persisted to `localStorage`, enforcing product stock limits, quantity controls, item removal, clear cart, and responsive mobile/tablet/desktop layouts.
+- **Resilient UX & Accessibility (WCAG 2.1 AAA):** Skeleton loaders for catalog, filters, and product detail; retryable error states; 404 fallback page; semantic HTML (`<nav>`, `<dl>`, `<aside>`, ARIA attributes); and a color system verified at **≥ 7.0:1** contrast.
+
+## Engineering Highlights
+
+- **Layered Backend Architecture:** Clear separation of concerns (`routes → controllers → services → schemas`) with **13 REST endpoints**, **Zod** runtime validation, parameterized SQL queries, rate limiting, and environment-driven CORS (`CORS_ORIGINS`).
+- **Automated Quality & CI:** **46 automated tests** (20 schema unit tests + 26 integration tests with `node:test` and Supertest against PostgreSQL 16) plus **2 GitHub Actions CI pipelines** (Biome + PostgreSQL test suite for backend; ESLint + Vite production build for frontend).
+- **Idempotent Database Workflow:** Versioned SQL migrations and transactional upsert seeding (`ON CONFLICT DO UPDATE`) safe to run repeatedly across local and production environments.
 
 ## Tech Stack
 
-- **Frontend:** React 19 (JavaScript), React Compiler, Vite 8, ESLint
-- **Backend:** Node.js (ESM), Express 5, Zod v4
-- **Database:** PostgreSQL (`pg`) with versioned SQL migrations and idempotent seeding
-- **Testing & Quality:** `node:test`, Supertest, Biome (backend), ESLint (frontend), GitHub Actions CI
-- **Package Manager:** pnpm
+| Layer            | Technologies                                                                  |
+| :--------------- | :---------------------------------------------------------------------------- |
+| **Frontend**     | React 19, React Compiler, React Router, Vite 8, Tailwind CSS v4, Lucide Icons |
+| **Backend**      | Node.js 24 (ESM), Express 5, Zod v4, CORS, Express Rate Limit                 |
+| **Database**     | PostgreSQL (`pg`), versioned SQL migrations, idempotent upsert seed           |
+| **Testing & CI** | `node:test`, Supertest, ESLint, Biome, GitHub Actions                         |
+| **Deployment**   | Vercel (Frontend SPA) & Render + Managed PostgreSQL (Backend API)             |
 
 ## Repository Structure
 
 ```text
 nutrishop/
-├── backend/              # REST API, migrations, seed data, and tests
-├── frontend/             # React 19 + Vite web application (React Compiler + ESLint)
-└── .github/workflows/    # CI pipeline (Biome checks + PostgreSQL tests)
+├── frontend/             # React 19 + Vite SPA (feature-based structure)
+├── backend/              # Express 5 REST API, SQL migrations, seed, and tests
+├── docs/                 # Detailed frontend, backend, and local dev documentation
+│   └── images/           # Preview GIF and visual assets
+└── .github/workflows/    # Separate CI pipelines for backend and frontend
 ```
 
-> For detailed backend documentation (environment variables, full API reference, pagination format, error codes, and scripts), see **[backend/README.md](./backend/README.md)**.
+## Documentation
+
+Responsibilities are split into focused guides inside [`docs/`](./docs/):
+
+- **[Frontend Guide](./docs/frontend.md):** Feature-based architecture, routing, state management (`CartContext` + URL params), custom hooks, WCAG AAA color tokens, and Vercel deployment.
+- **[Backend & API Reference](./docs/backend.md):** Layered architecture, all 13 REST endpoints, pagination format, error codes, environment variables, database seeding, tests, and Render deployment.
+- **[Development & Setup](./docs/development.md):** Local prerequisites, environment setup, migrations, scripts, and CI pipelines.
 
 ## Quick Start
 
-### Prerequisites
+```bash
+git clone https://github.com/marioswc/nutrishop.git
+cd nutrishop
 
-- **Node.js** v24+
-- **pnpm** v12+
-- **PostgreSQL**
+# 1. Start backend (requires local PostgreSQL)
+cd backend && pnpm install && cp .env.example .env
+createdb nutrishop && pnpm migrate && pnpm seed && pnpm dev
 
-### Clone & Run Locally
+# 2. Start frontend (in a second terminal)
+cd ../frontend && pnpm install && cp .env.example .env && pnpm dev
+```
 
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/marioswc/nutrishop.git
-   cd nutrishop/backend
-   ```
-
-2. **Install dependencies and configure environment variables:**
-
-   ```bash
-   pnpm install
-   cp .env.example .env
-   ```
-
-   Edit `backend/.env` with your PostgreSQL credentials.
-
-3. **Initialize the database and start the API:**
-
-   ```bash
-   createdb nutrishop
-   pnpm migrate
-   pnpm seed
-   pnpm dev
-   ```
-
-4. **Run backend tests:**
-
-   ```bash
-   pnpm test
-   ```
-
-5. **Start the frontend (in a separate terminal):**
-
-   ```bash
-   cd nutrishop/frontend
-   pnpm install
-   pnpm dev
-   ```
-
-## Deployment
-
-The backend is ready to deploy on platforms such as **Render** or **Railway** paired with a managed PostgreSQL database (e.g., **Neon**, **Supabase**, or **Railway Postgres**):
-
-- **Root Directory:** `backend`
-- **Build Command:** `pnpm install`
-- **Migration Command:** `pnpm migrate`
-- **Start Command:** `pnpm start`
-- **Health Check Path:** `/health`
-
-See the full deployment checklist in **[backend/README.md](./backend/README.md#deployment)**.
+See **[docs/development.md](./docs/development.md)** for full environment configuration and testing instructions.
