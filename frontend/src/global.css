@@ -30,6 +30,7 @@
     scrollbar-width: thin;
     scrollbar-color: #B8B3AA transparent;
     scrollbar-gutter: stable;
+    scroll-behavior: smooth;
   }
 
   body {

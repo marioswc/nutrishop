@@ -7,6 +7,7 @@ import ProductGrid from "#/features/products/components/ProductGrid.jsx";
 import ProductGridSkeleton from "#/features/products/components/ProductGridSkeleton.jsx";
 import { useDebounce } from "#/features/products/hooks/useDebounce.js";
 import { useProducts } from "#/features/products/hooks/useProducts.js";
+import HeroBanner from "../features/products/components/HeroBanner";
 
 function CatalogPages({ search }) {
   const debouncedSearch = useDebounce(search, 350);
@@ -18,6 +19,7 @@ function CatalogPages({ search }) {
   const selectedCategory = categoryParam ? Number(categoryParam) : null;
   const pageParam = Number(searchParams.get("page"));
   const page = pageParam > 0 ? pageParam : 1;
+  const catalogRef = useRef(null);
 
   // verify if has changed search term, if so reset page to 1
   const prevSearchRef = useRef(debouncedSearch);
@@ -53,8 +55,6 @@ function CatalogPages({ search }) {
       next.delete("page");
       return next;
     });
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // handle page change and scroll to top
@@ -68,7 +68,11 @@ function CatalogPages({ search }) {
       }
       return next;
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToCatalog();
+  }
+
+  function scrollToCatalog() {
+    catalogRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   const { products, pagination, isLoading, error, retry } = useProducts({
@@ -80,6 +84,7 @@ function CatalogPages({ search }) {
 
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 flex flex-col">
+      <HeroBanner />
       {error ? (
         <ProductError
           onRetry={retry}
@@ -87,7 +92,7 @@ function CatalogPages({ search }) {
           message={error}
         />
       ) : (
-        <>
+        <div id="catalog" ref={catalogRef} className="mt-10 scroll-mt-24">
           <ProductFilter
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
@@ -102,7 +107,7 @@ function CatalogPages({ search }) {
               />
             </>
           )}
-        </>
+        </div>
       )}
     </section>
   );
