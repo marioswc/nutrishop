@@ -1,28 +1,47 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
 function Pagination({ pagination, onPageChange }) {
-  if (!pagination || pagination?.totalPages <= 1) return null;
+  if (!pagination || pagination.totalPages <= 1) return null;
+
   return (
-    <div className="flex items-center justify-end mt-5">
-      <nav aria-label="Pagination" className="flex items-center gap-2 p-1">
+    <div className="mt-6 pt-4 border-t border-border/70 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p className="text-sm text-help tabular-nums">
+        <span className="font-semibold text-main">{pagination.total}</span>{" "}
+        items
+      </p>
+
+      <nav aria-label="Pagination" className="flex items-center gap-2">
         <button
           type="button"
-          aria-label={`Go to previous page`}
+          aria-label="Go to previous page"
           onClick={() => onPageChange(pagination.page - 1)}
-          disabled={pagination.hasPrevPage === false}
-          className="text-help text-sm p-1 bg-cards rounded-md border border-border/70 shadow-xs hover:border-border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled={!pagination.hasPrevPage}
+          className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-main bg-cards rounded-lg border border-border shadow-xs hover:border-primary transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-border disabled:active:scale-100"
         >
-          <span className="px-2 py-1.5">Prev</span>
+          <ChevronLeft className="size-4" strokeWidth={2} aria-hidden="true" />
+          <span>Prev</span>
         </button>
-        <span className="text-main font-medium text-sm p-1">
-          {pagination.page}
+
+        <span
+          aria-current="page"
+          className="px-2.5 text-sm text-help tabular-nums"
+        >
+          Page{" "}
+          <span className="font-semibold text-main">{pagination.page}</span> of{" "}
+          <span className="font-semibold text-main">
+            {pagination.totalPages}
+          </span>
         </span>
+
         <button
           type="button"
-          aria-label={`Go to next page`}
+          aria-label="Go to next page"
           onClick={() => onPageChange(pagination.page + 1)}
-          disabled={pagination.hasNextPage === false}
-          className="text-help text-sm p-1 bg-cards rounded-md border border-border/70 shadow-xs hover:border-border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled={!pagination.hasNextPage}
+          className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-main bg-cards rounded-lg border border-border shadow-xs hover:border-primary transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-border disabled:active:scale-100"
         >
-          <span className="px-2 py-1.5">Next</span>
+          <span>Next</span>
+          <ChevronRight className="size-4" strokeWidth={2} aria-hidden="true" />
         </button>
       </nav>
     </div>
