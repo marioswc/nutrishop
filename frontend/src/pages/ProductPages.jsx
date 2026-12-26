@@ -7,7 +7,7 @@ import { useProduct } from "#/features/products/hooks/useProduct.js";
 
 function ProductPages() {
   const { id } = useParams();
-  const { product, isLoading, error } = useProduct(id);
+  const { product, isLoading, error, retry } = useProduct(id);
 
   if (isLoading) {
     return (
@@ -21,6 +21,7 @@ function ProductPages() {
     return (
       <ProductError
         showBack={true}
+        onRetry={retry}
         icon={CircleExclamationPoint}
         title="We couldn't load this product"
         message={error}
@@ -31,6 +32,7 @@ function ProductPages() {
     return (
       <ProductError
         showBack={true}
+        onRetry={retry}
         icon={PackageX}
         title="Product not found"
         message="The product you're looking for doesn't exist."

@@ -6,6 +6,9 @@ export function useProduct(id) {
 	const [product, setProduct] = useState(null);
 	const [error, setError] = useState(null);
 
+	const [retryCount, setRetryCount] = useState(0);
+	const retry = () => setRetryCount((prev) => prev + 1);
+
 	useEffect(() => {
 		if (!id) return;
 		const controller = new AbortController();
@@ -24,6 +27,6 @@ export function useProduct(id) {
 		}
 		loadProduct();
 		return () => controller.abort();
-	}, [id]);
-	return { product, isLoading, error };
+	}, [id, retryCount]);
+	return { product, isLoading, error, retry };
 }

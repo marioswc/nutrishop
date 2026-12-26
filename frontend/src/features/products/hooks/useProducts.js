@@ -7,6 +7,9 @@ export function useProducts({ page = 1, limit = 10, categoryId, name }) {
 	const [pagination, setPagination] = useState(null);
 	const [error, setError] = useState(null);
 
+	const [retryCount, setRetryCount] = useState(0);
+	const retry = () => setRetryCount((prev) => prev + 1);
+
 	useEffect(() => {
 		const controller = new AbortController();
 		async function loadProducts() {
@@ -28,6 +31,6 @@ export function useProducts({ page = 1, limit = 10, categoryId, name }) {
 		}
 		loadProducts();
 		return () => controller.abort();
-	}, [page, limit, categoryId, name]);
-	return { products, pagination, isLoading, error };
+	}, [page, limit, categoryId, name, retryCount]);
+	return { products, pagination, isLoading, error, retry };
 }

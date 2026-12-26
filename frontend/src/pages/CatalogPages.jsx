@@ -71,7 +71,7 @@ function CatalogPages({ search }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  const { products, pagination, isLoading, error } = useProducts({
+  const { products, pagination, isLoading, error, retry } = useProducts({
     page,
     limit: 15,
     categoryId: selectedCategory,
@@ -81,7 +81,11 @@ function CatalogPages({ search }) {
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 flex flex-col">
       {error ? (
-        <ProductError title={"Error loading the products"} message={error} />
+        <ProductError
+          onRetry={retry}
+          title={"Error loading the products"}
+          message={error}
+        />
       ) : (
         <>
           <ProductFilter

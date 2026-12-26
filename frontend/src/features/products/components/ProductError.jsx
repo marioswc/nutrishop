@@ -1,10 +1,11 @@
-import { TriangleAlert } from "lucide-react";
+import { RotateCw, TriangleAlert } from "lucide-react";
 import { Link } from "react-router";
 
 function ProductError({
   icon: Icon = TriangleAlert,
   title = "Something went wrong",
   showBack = false,
+  onRetry,
   message = "An unexpected error occurred. Please try again later.",
   children,
 }) {
@@ -36,6 +37,22 @@ function ProductError({
         >
           Back to home
         </Link>
+      )}
+
+      {onRetry && (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-1 inline-flex items-center justify-center gap-2 bg-secondary text-main font-display font-bold text-sm sm:text-base px-6 py-2.5 rounded-xl
+        hover:brightness-95 transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <RotateCw
+            className="size-4 shrink-0"
+            strokeWidth={2.25}
+            aria-hidden="true"
+          />
+          <span>Try again</span>
+        </button>
       )}
 
       {children}
