@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router";
+import HeroBanner from "#/features/products/components/HeroBanner.jsx";
 import Pagination from "#/features/products/components/Pagination.jsx";
 import ProductError from "#/features/products/components/ProductError.jsx";
 import ProductFilter from "#/features/products/components/ProductFilter.jsx";
@@ -7,7 +8,6 @@ import ProductGrid from "#/features/products/components/ProductGrid.jsx";
 import ProductGridSkeleton from "#/features/products/components/ProductGridSkeleton.jsx";
 import { useDebounce } from "#/features/products/hooks/useDebounce.js";
 import { useProducts } from "#/features/products/hooks/useProducts.js";
-import HeroBanner from "../features/products/components/HeroBanner";
 
 function CatalogPages({ search }) {
   const debouncedSearch = useDebounce(search, 350);
@@ -75,6 +75,8 @@ function CatalogPages({ search }) {
     catalogRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  const isSearching = Boolean(debouncedSearch.trim());
+
   const { products, pagination, isLoading, error, retry } = useProducts({
     page,
     limit: 15,
@@ -84,7 +86,7 @@ function CatalogPages({ search }) {
 
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 flex flex-col">
-      <HeroBanner />
+      {!isSearching && <HeroBanner />}
       {error ? (
         <ProductError
           onRetry={retry}
@@ -92,7 +94,11 @@ function CatalogPages({ search }) {
           message={error}
         />
       ) : (
-        <div id="catalog" ref={catalogRef} className="mt-10 scroll-mt-24">
+        <div
+          id="catalog"
+          ref={catalogRef}
+          className={`${isSearching ? "mt-0" : "mt-10"} scroll-mt-24`}
+        >
           <ProductFilter
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
