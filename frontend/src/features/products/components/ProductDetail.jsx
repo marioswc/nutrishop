@@ -2,12 +2,10 @@ import { ArrowLeft, Check, Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useCart } from "#/features/cart/hooks/useCart.js";
-import { useCategories } from "../hooks/useCategories";
 
 function ProductDetail({ product }) {
   const formattedPrice = Number(product.price).toFixed(2);
   const { items, addItem } = useCart();
-  const { categories } = useCategories();
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
   const timeoutRef = useRef(null);
@@ -15,10 +13,6 @@ function ProductDetail({ product }) {
   useEffect(() => {
     return () => clearTimeout(timeoutRef.current);
   }, []);
-
-  const categoryName = categories.find(
-    (c) => c.id === product.category_id,
-  )?.name;
   const cartItem = items.find((item) => item.id === product.id);
   const quantityInCart = cartItem?.quantity ?? 0;
   const remainingStock = Math.max(0, product.stock - quantityInCart);
@@ -75,7 +69,7 @@ function ProductDetail({ product }) {
         <div className="flex flex-col gap-4 sm:gap-5">
           <div className="space-y-2">
             <p className="text-sm font-medium text-help">
-              {categoryName || "Uncategorized"}
+              {product.category_name || "Uncategorized"}
             </p>
             <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-main leading-tight">
               {product.name}
@@ -117,13 +111,15 @@ function ProductDetail({ product }) {
                 <button
                   type="button"
                   disabled={effectiveQuantity <= 1}
-                  onClick={() =>
-                    setQuantity((prev) => Math.max(1, prev - 1))
-                  }
+                  onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
                   aria-label="Decrease quantity"
                   className="size-10 rounded-lg text-main inline-flex items-center justify-center hover:bg-page transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  <Minus className="size-4" strokeWidth={2} aria-hidden="true" />
+                  <Minus
+                    className="size-4"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
                 </button>
                 <span className="min-w-8 text-center font-display font-bold text-main text-base tabular-nums">
                   {effectiveQuantity}
@@ -161,7 +157,11 @@ function ProductDetail({ product }) {
               }`}
             >
               {justAdded && (
-                <Check className="size-4.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                <Check
+                  className="size-4.5 shrink-0"
+                  strokeWidth={2.5}
+                  aria-hidden="true"
+                />
               )}
               <span>{buttonLabel}</span>
             </button>

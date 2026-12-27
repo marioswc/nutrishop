@@ -55,8 +55,10 @@ function ProductCard({ product }) {
           <h2 className="font-display text-xs sm:text-sm font-semibold text-main text-pretty">
             {product.name}
           </h2>
+          <p className="text-help text-xs line-clamp-2">
+            {product.category_name || "Uncategorized"}
+          </p>
         </Link>
-
         <div className="mt-auto pt-1 flex items-center justify-between gap-1.5">
           <p className="text-main text-base sm:text-lg font-bold font-display tabular-nums">
             ${formattedPrice}
