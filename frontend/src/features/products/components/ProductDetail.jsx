@@ -1,4 +1,5 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Check, Minus, Plus } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useCart } from "#/features/cart/hooks/useCart.js";
 import { useCategories } from "../hooks/useCategories";
@@ -7,13 +8,42 @@ function ProductDetail({ product }) {
   const formattedPrice = Number(product.price).toFixed(2);
   const { items, addItem } = useCart();
   const { categories } = useCategories();
+  const [quantity, setQuantity] = useState(1);
+  const [justAdded, setJustAdded] = useState(false);
+  const timeoutRef = useRef(null);
+
+  useEffect(() => {
+    return () => clearTimeout(timeoutRef.current);
+  }, []);
 
   const categoryName = categories.find(
     (c) => c.id === product.category_id,
   )?.name;
   const cartItem = items.find((item) => item.id === product.id);
-  const isOutOfStock =
-    product.stock <= 0 || (cartItem?.quantity ?? 0) >= product.stock;
+  const quantityInCart = cartItem?.quantity ?? 0;
+  const remainingStock = Math.max(0, product.stock - quantityInCart);
+  const isOutOfStock = product.stock <= 0;
+  const isMaxInCart = !isOutOfStock && remainingStock === 0;
+  const isDisabled = isOutOfStock || isMaxInCart;
+  const effectiveQuantity = Math.min(quantity, Math.max(1, remainingStock));
+
+  function handleAddToCart() {
+    if (isDisabled) return;
+    addItem(product, effectiveQuantity);
+    setQuantity(1);
+    setJustAdded(true);
+    clearTimeout(timeoutRef.current);
+    timeoutRef.current = setTimeout(() => setJustAdded(false), 1500);
+  }
+
+  let buttonLabel = "Add to cart";
+  if (isOutOfStock) {
+    buttonLabel = "Out of stock";
+  } else if (isMaxInCart) {
+    buttonLabel = "Max stock in cart";
+  } else if (justAdded) {
+    buttonLabel = "Added to cart";
+  }
 
   return (
     <div className="w-full">
@@ -61,23 +91,81 @@ function ProductDetail({ product }) {
           </p>
 
           <p className="text-sm font-semibold text-main">
-            In stock: <span className="tabular-nums">{product.stock}</span>{" "}
-            units available
+            {isOutOfStock ? (
+              "Currently out of stock"
+            ) : (
+              <>
+                In stock: <span className="tabular-nums">{product.stock}</span>{" "}
+                units available
+                {quantityInCart > 0 && (
+                  <span className="text-help font-normal">
+                    {" "}
+                    ({quantityInCart} in your cart)
+                  </span>
+                )}
+              </>
+            )}
           </p>
 
-          <button
-            type="button"
-            disabled={isOutOfStock}
-            aria-label={
-              product.stock <= 0
-                ? `${product.name} is out of stock`
-                : `Add ${product.name} to cart`
-            }
-            onClick={() => addItem(product)}
-            className="mt-1 w-full bg-primary text-light font-display font-semibold text-sm sm:text-base py-3 px-6 rounded-xl hover:bg-primary-hover transition-all duration-200 active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-primary disabled:active:scale-100"
-          >
-            Add to cart
-          </button>
+          <div className="mt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            {!isDisabled && (
+              <div
+                className="inline-flex items-center justify-between sm:justify-center gap-2 rounded-xl border border-border bg-cards p-1 shrink-0"
+                role="group"
+                aria-label="Quantity selector"
+              >
+                <button
+                  type="button"
+                  disabled={effectiveQuantity <= 1}
+                  onClick={() =>
+                    setQuantity((prev) => Math.max(1, prev - 1))
+                  }
+                  aria-label="Decrease quantity"
+                  className="size-10 rounded-lg text-main inline-flex items-center justify-center hover:bg-page transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  <Minus className="size-4" strokeWidth={2} aria-hidden="true" />
+                </button>
+                <span className="min-w-8 text-center font-display font-bold text-main text-base tabular-nums">
+                  {effectiveQuantity}
+                </span>
+                <button
+                  type="button"
+                  disabled={effectiveQuantity >= remainingStock}
+                  onClick={() =>
+                    setQuantity((prev) => Math.min(remainingStock, prev + 1))
+                  }
+                  aria-label="Increase quantity"
+                  className="size-10 rounded-lg text-main inline-flex items-center justify-center hover:bg-page transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              disabled={isDisabled}
+              aria-live="polite"
+              aria-label={
+                isOutOfStock
+                  ? `${product.name} is out of stock`
+                  : isMaxInCart
+                    ? `Maximum stock of ${product.name} already in cart`
+                    : `Add ${effectiveQuantity} ${product.name} to cart`
+              }
+              onClick={handleAddToCart}
+              className={`w-full inline-flex items-center justify-center gap-2 font-display font-semibold text-sm sm:text-base py-3 px-6 rounded-xl transition-all duration-200 active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 ${
+                justAdded
+                  ? "bg-secondary text-main"
+                  : "bg-primary text-light hover:bg-primary-hover disabled:hover:bg-primary"
+              }`}
+            >
+              {justAdded && (
+                <Check className="size-4.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              )}
+              <span>{buttonLabel}</span>
+            </button>
+          </div>
         </div>
       </article>
     </div>
