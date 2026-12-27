@@ -25,8 +25,8 @@ export function CartProvider({ children }) {
     }
   }, [items]);
 
-  function addItem(product) {
-    if (product.stock <= 0) return;
+  function addItem(product, quantity = 1) {
+    if (product.stock <= 0 || quantity <= 0) return;
 
     setItems((prevItems) => {
       const existingItem = prevItems.find((item) => item.id === product.id);
@@ -34,7 +34,14 @@ export function CartProvider({ children }) {
       if (existingItem) {
         return prevItems.map((item) =>
           item.id === product.id
-            ? { ...item, quantity: Math.min(item.quantity + 1, item.stock) }
+            ? {
+                ...item,
+                name: product.name,
+                price: Number(product.price),
+                image: product.image,
+                stock: product.stock,
+                quantity: Math.min(item.quantity + quantity, product.stock),
+              }
             : item,
         );
       }
@@ -47,7 +54,7 @@ export function CartProvider({ children }) {
           price: Number(product.price),
           image: product.image,
           stock: product.stock,
-          quantity: 1,
+          quantity: Math.min(quantity, product.stock),
         },
       ];
     });
