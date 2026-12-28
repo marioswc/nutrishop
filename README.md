@@ -13,16 +13,16 @@ Full-stack e-commerce web application for a sports nutrition and supplements sto
 
 ## Key Features
 
-- **Dynamic Product Catalog (96 products, 6 categories):** Server-side filtering by category, case-insensitive partial search (`ILIKE`), and pagination synced with URL query parameters (`/?category_id=1&name=whey&page=2`).
-- **Debounced Search & Race-Condition Protection:** Custom `useDebounce` hook (350ms) paired with `AbortController` cancellation in data-fetching hooks to prevent stale responses and unnecessary API calls.
-- **Product Detail View (`/products/:id`):** Dynamic routing with React Router, live stock validation, category resolution, dedicated skeleton loader, and retryable error states.
-- **Persistent Shopping Cart (`/cart`):** Global state via React Context (`CartContext`) persisted to `localStorage`, enforcing product stock limits, quantity controls, item removal, clear cart, and responsive mobile/tablet/desktop layouts.
-- **Resilient UX & Accessibility (WCAG 2.1 AAA):** Skeleton loaders for catalog, filters, and product detail; retryable error states; 404 fallback page; semantic HTML (`<nav>`, `<dl>`, `<aside>`, ARIA attributes); and a color system verified at **≥ 7.0:1** contrast.
+- **Dynamic Product Catalog (96 products, 6 categories):** Hero banner featuring a clickable Best Seller card (auto-hidden while searching), server-side filtering by category, case-insensitive partial search (`ILIKE`), and pagination synced with URL query parameters (`/?category_id=1&name=whey&page=2`).
+- **Cross-Route Debounced Search & Race-Condition Protection:** Search from any route (`/cart`, `/products/:id`) with automatic redirect to the catalog, one-click clear button, custom `useDebounce` hook (350ms), and `AbortController` cancellation in data-fetching hooks to prevent stale responses.
+- **Product Detail View (`/products/:id`):** Dynamic routing with React Router, single-request category resolution via backend SQL `LEFT JOIN`, quantity selector bounded by remaining stock, live cart count indicator, dedicated skeleton loader, and retryable error states.
+- **Persistent Shopping Cart (`/cart`):** Global state via React Context (`CartContext`) persisted to `localStorage`, enforcing product stock limits, multi-quantity additions with instant visual feedback, product links back to detail views, quantity controls, item removal, clear cart, and responsive layouts.
+- **Resilient UX & Accessibility (WCAG 2.1 AAA):** Skeleton loaders for catalog, filters, and product detail; retryable error states; 404 fallback page; semantic HTML (`<nav>`, `<dl>`, `<aside>`, ARIA attributes & live regions); and a color system verified at **≥ 7.0:1** contrast.
 
 ## Engineering Highlights
 
-- **Layered Backend Architecture:** Clear separation of concerns (`routes → controllers → services → schemas`) with **13 REST endpoints**, **Zod** runtime validation, parameterized SQL queries, rate limiting, and environment-driven CORS (`CORS_ORIGINS`).
-- **Automated Quality & CI:** **46 automated tests** (20 schema unit tests + 26 integration tests with `node:test` and Supertest against PostgreSQL 16) plus **2 GitHub Actions CI pipelines** (Biome + PostgreSQL test suite for backend; ESLint + Vite production build for frontend).
+- **Layered Backend Architecture:** Clear separation of concerns (`routes → controllers → services → schemas`) with **13 REST endpoints**, **Zod** runtime validation, parameterized SQL queries with `LEFT JOIN` category enrichment, rate limiting, and environment-driven CORS (`CORS_ORIGINS`).
+- **Automated Quality & CI:** **61 automated tests** — **47 backend tests** (20 schema unit tests + 27 integration tests with `node:test` and Supertest against PostgreSQL 16) and **14 frontend tests** (Vitest + React Testing Library + jsdom) — plus **2 GitHub Actions CI pipelines** (Biome + PostgreSQL test suite for backend; ESLint + Vitest + Vite production build for frontend).
 - **Idempotent Database Workflow:** Versioned SQL migrations and transactional upsert seeding (`ON CONFLICT DO UPDATE`) safe to run repeatedly across local and production environments.
 
 ## Tech Stack
@@ -32,7 +32,7 @@ Full-stack e-commerce web application for a sports nutrition and supplements sto
 | **Frontend**     | React 19, React Compiler, React Router, Vite 8, Tailwind CSS v4, Lucide Icons |
 | **Backend**      | Node.js 24 (ESM), Express 5, Zod v4, CORS, Express Rate Limit                 |
 | **Database**     | PostgreSQL (`pg`), versioned SQL migrations, idempotent upsert seed           |
-| **Testing & CI** | `node:test`, Supertest, ESLint, Biome, GitHub Actions                         |
+| **Testing & CI** | `node:test`, Supertest, Vitest, React Testing Library, ESLint, Biome, Actions |
 | **Deployment**   | Vercel (Frontend SPA) & Render + Managed PostgreSQL (Backend API)             |
 
 ## Repository Structure

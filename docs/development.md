@@ -59,7 +59,7 @@ The app will be available at `http://localhost:5173`.
 | `pnpm start` | Starts API in production mode (`node src/server.js`) |
 | `pnpm migrate` | Applies pending SQL migrations from `db/migrations/` |
 | `pnpm seed` | Applies migrations and upserts the 96-product catalog |
-| `pnpm test` | Runs all 46 unit and integration tests (`node --test`) |
+| `pnpm test` | Runs all 47 unit and integration tests (`node --test`) |
 | `pnpm check` | Runs Biome linter and formatter (`biome check --write`) |
 
 ### Frontend (`frontend/`)
@@ -70,6 +70,8 @@ The app will be available at `http://localhost:5173`.
 | `pnpm build` | Builds optimized production assets into `dist/` |
 | `pnpm preview` | Previews the production build locally |
 | `pnpm lint` | Runs ESLint across all frontend source files |
+| `pnpm test` | Runs all 14 frontend tests (`vitest run`) |
+| `pnpm test:watch` | Runs Vitest in interactive watch mode |
 
 ## Continuous Integration (GitHub Actions)
 
@@ -77,9 +79,9 @@ Two path-scoped workflows run automatically on pushes and pull requests to `main
 
 - **Backend CI ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)):**
   1. `biome-check`: verifies formatting and lint rules with `pnpm biome ci`.
-  2. `test`: spins up a PostgreSQL 16 service container, runs `pnpm migrate`, `pnpm seed`, and executes all 46 tests via `pnpm test`.
+  2. `test`: spins up a PostgreSQL 16 service container, runs `pnpm migrate`, `pnpm seed`, and executes all 47 tests via `pnpm test`.
 - **Frontend CI ([`.github/workflows/frontend-ci.yml`](../.github/workflows/frontend-ci.yml)):**
-  1. `check`: runs `pnpm lint` (ESLint) and `pnpm build` (Vite production build).
+  1. `check`: runs `pnpm lint` (ESLint), `pnpm test` (14 Vitest tests), and `pnpm build` (Vite production build).
 
 ## Planned Roadmap (v2)
 
