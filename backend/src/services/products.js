@@ -11,11 +11,11 @@ const getAll = async ({
 } = {}) => {
 	const offset = (page - 1) * limit;
 	const whereClause = `             
-			WHERE ($1::text IS NULL OR name ILIKE '%' || $1 || '%')
-               AND ($2::text IS NULL OR description ILIKE '%' || $2 || '%')
-               AND ($3::numeric IS NULL OR price = $3)
-               AND ($4::int IS NULL OR stock = $4)
-               AND ($5::int IS NULL OR category_id = $5)`;
+			WHERE ($1::text IS NULL OR p.name ILIKE '%' || $1 || '%')
+               AND ($2::text IS NULL OR p.description ILIKE '%' || $2 || '%')
+               AND ($3::numeric IS NULL OR p.price = $3)
+               AND ($4::int IS NULL OR p.stock = $4)
+               AND ($5::int IS NULL OR p.category_id = $5)`;
 	const filterValues = [
 		name ?? null,
 		description ?? null,
@@ -26,15 +26,16 @@ const getAll = async ({
 	const [productsResult, countResult] = await Promise.all([
 		// 1) get te products
 		db.query(
-			`SELECT * FROM products
+			`SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM products p
+			LEFT JOIN categories c ON c.id = p.category_id
     		 ${whereClause}
-    		 ORDER BY id ASC
+    		 ORDER BY p.id ASC
                  LIMIT $6 OFFSET $7`,
 			[...filterValues, limit, offset],
 		),
 		// 2) get total products
 		db.query(
-			`SELECT COUNT(*)::int AS total FROM products
+			`SELECT COUNT(*)::int AS total FROM products p
     		 ${whereClause}`,
 			filterValues,
 		),
@@ -55,9 +56,10 @@ const getAll = async ({
 };
 
 const getById = async (prodId) => {
-	const { rows } = await db.query('SELECT * FROM products WHERE id = $1', [
-		prodId,
-	]);
+	const { rows } = await db.query(
+		'SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM products p LEFT JOIN categories c ON c.id = p.category_id WHERE p.id = $1',
+		[prodId],
+	);
 	return rows[0];
 };
 

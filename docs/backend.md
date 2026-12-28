@@ -21,12 +21,12 @@ backend/
 │   ├── services/            # Parameterized SQL queries & pagination calculation
 │   ├── app.js               # Express app factory (separated for Supertest)
 │   └── server.js            # HTTP listener entry point
-└── test/                    # 46 automated tests (20 unit + 26 integration)
+└── test/                    # 47 automated tests (20 unit + 27 integration)
 ```
 
 ### Key Backend Engineering Choices
 - **Separated `app.js` and `server.js`:** Allows Supertest integration suites to import Express directly without binding a port.
-- **SQL Injection Prevention:** Every query uses PostgreSQL positional parameters (`$1`, `$2`, ...).
+- **SQL Injection Prevention & Enriched Queries:** Every query uses PostgreSQL positional parameters (`$1`, `$2`, ...), and product queries (`getAll`, `getById`) use `LEFT JOIN categories` to return `category_name` and `category_slug` in a single round trip.
 - **Parallel Pagination Queries:** Product listing runs `SELECT ... LIMIT/OFFSET` and `SELECT COUNT(*)` concurrently via `Promise.all`.
 - **Runtime Validation (`Zod v4`):** Validates request payloads, partial `PATCH` updates (rejecting empty payloads), and query strings with type coercion.
 - **Environment-Driven CORS:** Reads comma-separated production origins from `CORS_ORIGINS` (normalizing trailing slashes) alongside local development defaults.
@@ -98,6 +98,8 @@ GET /api/products?category_id=1&page=1&limit=2
       "price": "74.99",
       "stock": 25,
       "category_id": 1,
+      "category_name": "Proteins",
+      "category_slug": "proteins",
       "image": "/images/products/protein-whey-gold.jpg",
       "created_at": "2026-12-20T00:00:00.000Z"
     }
@@ -126,11 +128,11 @@ GET /api/products?category_id=1&page=1&limit=2
 
 ## Automated Testing
 
-46 tests across 4 suites (`node:test` + Supertest):
+47 tests across 4 suites (`node:test` + Supertest):
 - `test/categories.schema.test.js` (9 unit tests)
 - `test/products.schema.test.js` (11 unit tests)
 - `test/categories.test.js` (12 integration tests)
-- `test/products.test.js` (14 integration tests)
+- `test/products.test.js` (15 integration tests, including `category_name` & `category_slug` JOIN assertions)
 
 ## Deployment (Render / Railway)
 

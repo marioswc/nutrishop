@@ -7,6 +7,7 @@ import db from '#/config/db.js';
 describe('Products API (/api/products)', () => {
 	// init data to use
 	let createdCategoryId;
+	let createdCategorySlug;
 	let createdProductId;
 
 	// create temp category for associated products
@@ -18,6 +19,7 @@ describe('Products API (/api/products)', () => {
 		const response = await request(app).post('/api/categories').send(data);
 		assert.strictEqual(response.status, 201);
 		createdCategoryId = response.body.id;
+		createdCategorySlug = response.body.slug;
 	});
 
 	after(async () => {
@@ -116,10 +118,27 @@ describe('Products API (/api/products)', () => {
 		assert.strictEqual(response.status, 409);
 	});
 
-	it('GET /api/products/:id responds with 200 for an existing product', async () => {
+	it('GET /api/products/:id responds with 200 and includes category details for an existing product', async () => {
 		const routeProduct = `/api/products/${createdProductId}`;
 		const response = await request(app).get(routeProduct);
 		assert.strictEqual(response.status, 200);
+		assert.strictEqual(response.body.id, createdProductId);
+		assert.strictEqual(response.body.category_name, 'Temp Category');
+		assert.strictEqual(response.body.category_slug, createdCategorySlug);
+	});
+
+	it('GET /api/products includes category_name and category_slug in returned items', async () => {
+		const response = await request(app)
+			.get('/api/products')
+			.query({ category_id: createdCategoryId });
+		assert.strictEqual(response.status, 200);
+		assert.strictEqual(response.body.data.length, 1);
+		assert.strictEqual(response.body.data[0].id, createdProductId);
+		assert.strictEqual(response.body.data[0].category_name, 'Temp Category');
+		assert.strictEqual(
+			response.body.data[0].category_slug,
+			createdCategorySlug,
+		);
 	});
 
 	it('GET /api/products/:id responds with 404 when not found', async () => {

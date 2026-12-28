@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router";
+import HeroBanner from "#/features/products/components/HeroBanner.jsx";
 import Pagination from "#/features/products/components/Pagination.jsx";
 import ProductError from "#/features/products/components/ProductError.jsx";
 import ProductFilter from "#/features/products/components/ProductFilter.jsx";
@@ -18,6 +19,7 @@ function CatalogPages({ search }) {
   const selectedCategory = categoryParam ? Number(categoryParam) : null;
   const pageParam = Number(searchParams.get("page"));
   const page = pageParam > 0 ? pageParam : 1;
+  const catalogRef = useRef(null);
 
   // verify if has changed search term, if so reset page to 1
   const prevSearchRef = useRef(debouncedSearch);
@@ -53,8 +55,6 @@ function CatalogPages({ search }) {
       next.delete("page");
       return next;
     });
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // handle page change and scroll to top
@@ -68,8 +68,14 @@ function CatalogPages({ search }) {
       }
       return next;
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToCatalog();
   }
+
+  function scrollToCatalog() {
+    catalogRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const isSearching = Boolean(debouncedSearch.trim());
 
   const { products, pagination, isLoading, error, retry } = useProducts({
     page,
@@ -80,6 +86,7 @@ function CatalogPages({ search }) {
 
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 flex flex-col">
+      {!isSearching && <HeroBanner />}
       {error ? (
         <ProductError
           onRetry={retry}
@@ -87,7 +94,11 @@ function CatalogPages({ search }) {
           message={error}
         />
       ) : (
-        <>
+        <div
+          id="catalog"
+          ref={catalogRef}
+          className={`${isSearching ? "mt-0" : "mt-10"} scroll-mt-24`}
+        >
           <ProductFilter
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
@@ -102,7 +113,7 @@ function CatalogPages({ search }) {
               />
             </>
           )}
-        </>
+        </div>
       )}
     </section>
   );

@@ -1,4 +1,5 @@
 import { Minus, Plus, Trash2 } from "lucide-react";
+import { Link } from "react-router";
 
 function CartItem({ item, onUpdateQuantity, onRemove }) {
   const formattedPrice = Number(item.price).toFixed(2);
@@ -7,7 +8,10 @@ function CartItem({ item, onUpdateQuantity, onRemove }) {
   return (
     <li className="bg-cards rounded-2xl border border-border/70 shadow-xs p-4 sm:p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
-        <div className="size-16 sm:size-18 shrink-0 rounded-xl overflow-hidden bg-page border border-border/50">
+        <Link
+          to={`/products/${item.id}`}
+          className="size-16 sm:size-18 shrink-0 rounded-xl overflow-hidden bg-page border border-border/50 hover:opacity-85 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
           <img
             src={item.image}
             alt={item.name}
@@ -18,12 +22,17 @@ function CartItem({ item, onUpdateQuantity, onRemove }) {
             draggable="false"
             className="w-full h-full object-cover"
           />
-        </div>
+        </Link>
 
         <div className="min-w-0 flex-1">
-          <h2 className="font-display font-bold text-main text-sm sm:text-base leading-snug">
-            {item.name}
-          </h2>
+          <Link
+            to={`/products/${item.id}`}
+            className="hover:underline underline-offset-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <h2 className="font-display font-bold text-main text-sm sm:text-base leading-snug">
+              {item.name}
+            </h2>
+          </Link>
           <p className="text-help text-xs sm:text-sm mt-0.5 tabular-nums">
             ${formattedPrice} each
           </p>
