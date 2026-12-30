@@ -9,6 +9,7 @@ describe('Products API (/api/products)', () => {
 	let createdCategoryId;
 	let createdCategorySlug;
 	let createdProductId;
+	const expectedKey = process.env.ADMIN_KEY;
 
 	// create temp category for associated products
 	before(async () => {
@@ -16,7 +17,10 @@ describe('Products API (/api/products)', () => {
 			name: 'Temp Category',
 			slug: `temp-category-${Date.now()}`,
 		};
-		const response = await request(app).post('/api/categories').send(data);
+		const response = await request(app)
+			.post('/api/categories')
+			.set('Authorization', expectedKey)
+			.send(data);
 		assert.strictEqual(response.status, 201);
 		createdCategoryId = response.body.id;
 		createdCategorySlug = response.body.slug;
@@ -73,6 +77,35 @@ describe('Products API (/api/products)', () => {
 		assert.deepEqual(response.body.data, []);
 	});
 
+	it('POST /api/products responds with 401 when Authorization header is missing', async () => {
+		const payload = {
+			name: `Unauthorized Whey ${Date.now()}`,
+			description: 'Test product description',
+			price: 49.99,
+			stock: 10,
+			category_id: createdCategoryId,
+			image: 'https://placehold.co/600x600/111111/ffffff?text=Test',
+		};
+		const response = await request(app).post('/api/products').send(payload);
+		assert.strictEqual(response.status, 401);
+	});
+
+	it('POST /api/products responds with 401 when Authorization header is invalid', async () => {
+		const payload = {
+			name: `Unauthorized Whey ${Date.now()}`,
+			description: 'Test product description',
+			price: 49.99,
+			stock: 10,
+			category_id: createdCategoryId,
+			image: 'https://placehold.co/600x600/111111/ffffff?text=Test',
+		};
+		const response = await request(app)
+			.post('/api/products')
+			.set('Authorization', 'invalid-key')
+			.send(payload);
+		assert.strictEqual(response.status, 401);
+	});
+
 	it('POST /api/products responds with 201 and normalizes fields when creating a product', async () => {
 		const routeProduct = '/api/products';
 		const payload = {
@@ -83,7 +116,10 @@ describe('Products API (/api/products)', () => {
 			category_id: createdCategoryId,
 			image: 'https://placehold.co/600x600/111111/ffffff?text=Test',
 		};
-		const response = await request(app).post(routeProduct).send(payload);
+		const response = await request(app)
+			.post(routeProduct)
+			.set('Authorization', expectedKey)
+			.send(payload);
 		assert.strictEqual(response.status, 201);
 		assert.deepEqual(response.body.name, payload.name.trim());
 		assert.deepEqual(response.body.category_id, payload.category_id);
@@ -101,7 +137,10 @@ describe('Products API (/api/products)', () => {
 			category_id: createdCategoryId,
 			image: 'https://placehold.co/600x600/111111/ffffff?text=Test',
 		};
-		const response = await request(app).post(routeProduct).send(payload);
+		const response = await request(app)
+			.post(routeProduct)
+			.set('Authorization', expectedKey)
+			.send(payload);
 		assert.strictEqual(response.status, 400);
 	});
 
@@ -114,7 +153,10 @@ describe('Products API (/api/products)', () => {
 			category_id: 999999,
 			image: 'https://placehold.co/600x600/111111/ffffff?text=Orphan',
 		};
-		const response = await request(app).post('/api/products').send(payload);
+		const response = await request(app)
+			.post('/api/products')
+			.set('Authorization', expectedKey)
+			.send(payload);
 		assert.strictEqual(response.status, 409);
 	});
 
@@ -155,7 +197,10 @@ describe('Products API (/api/products)', () => {
 			description: 'Test product description updated',
 		};
 
-		const response = await request(app).patch(routeProduct).send(payload);
+		const response = await request(app)
+			.patch(routeProduct)
+			.set('Authorization', expectedKey)
+			.send(payload);
 		assert.strictEqual(response.body.name, payload.name);
 		assert.strictEqual(response.status, 200);
 	});
@@ -166,7 +211,10 @@ describe('Products API (/api/products)', () => {
 			name: '',
 			description: 'Test product description updated',
 		};
-		const response = await request(app).patch(routeProduct).send(payload);
+		const response = await request(app)
+			.patch(routeProduct)
+			.set('Authorization', expectedKey)
+			.send(payload);
 		assert.strictEqual(response.status, 400);
 	});
 
@@ -181,7 +229,10 @@ describe('Products API (/api/products)', () => {
 			image: 'https://placehold.co/600x600/111111/ffffff?text=Updated',
 		};
 
-		const response = await request(app).put(routeProduct).send(payload);
+		const response = await request(app)
+			.put(routeProduct)
+			.set('Authorization', expectedKey)
+			.send(payload);
 		assert.strictEqual(response.status, 200);
 		assert.strictEqual(response.body.name, payload.name);
 		assert.strictEqual(Number(response.body.price), payload.price);
@@ -191,13 +242,17 @@ describe('Products API (/api/products)', () => {
 	it('DELETE /api/products/:id responds with 404 when not found', async () => {
 		const notExistingId = 999999;
 		const routeProduct = `/api/products/${notExistingId}`;
-		const response = await request(app).delete(routeProduct);
+		const response = await request(app)
+			.delete(routeProduct)
+			.set('Authorization', expectedKey);
 		assert.strictEqual(response.status, 404);
 	});
 
 	it('DELETE /api/products/:id responds with 204 when deleting a product', async () => {
 		const routeProduct = `/api/products/${createdProductId}`;
-		const response = await request(app).delete(routeProduct);
+		const response = await request(app)
+			.delete(routeProduct)
+			.set('Authorization', expectedKey);
 		assert.strictEqual(response.status, 204);
 		createdProductId = null;
 	});

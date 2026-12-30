@@ -22,7 +22,7 @@ Full-stack e-commerce web application for a sports nutrition and supplements sto
 ## Engineering Highlights
 
 - **Layered Backend Architecture:** Clear separation of concerns (`routes → controllers → services → schemas`) with **13 REST endpoints**, **Zod** runtime validation, parameterized SQL queries with `LEFT JOIN` category enrichment, rate limiting, and environment-driven CORS (`CORS_ORIGINS`).
-- **Automated Quality & CI:** **61 automated tests** — **47 backend tests** (20 schema unit tests + 27 integration tests with `node:test` and Supertest against PostgreSQL 16) and **14 frontend tests** (Vitest + React Testing Library + jsdom) — plus **2 GitHub Actions CI pipelines** (Biome + PostgreSQL test suite for backend; ESLint + Vitest + Vite production build for frontend).
+- **Automated Quality & CI:** **65 automated tests** — **51 backend tests** (20 schema unit tests + 31 integration tests with `node:test` and Supertest against PostgreSQL 16) and **14 frontend tests** (Vitest + React Testing Library + jsdom) — plus **2 GitHub Actions CI pipelines** (Biome + PostgreSQL test suite for backend; ESLint + Vitest + Vite production build for frontend).
 - **Idempotent Database Workflow:** Versioned SQL migrations and transactional upsert seeding (`ON CONFLICT DO UPDATE`) safe to run repeatedly across local and production environments.
 
 ## Tech Stack

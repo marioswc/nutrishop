@@ -41,6 +41,7 @@ Copy `backend/.env.example` to `backend/.env`:
 | `PORT` | Port injected by cloud platforms (takes precedence over `XPRPORT`) | `3000` |
 | `XPRPORT` | Local server port (defaults to `3000`) | `3000` |
 | `CORS_ORIGINS` | Comma-separated list of allowed production frontend origins | `https://nutrishops.vercel.app` |
+| `ADMIN_KEY` | Secret key required in `Authorization` header for write endpoints (`POST`, `PUT`, `PATCH`, `DELETE`) | `your_admin_key` |
 | `DATABASE_URL` | Full PostgreSQL connection string (enables SSL; overrides `PG*` vars) | `postgresql://user:pass@host/db` |
 | `PGHOST` | Local PostgreSQL host | `localhost` |
 | `PGPORT` | Local PostgreSQL port | `5432` |
@@ -120,6 +121,7 @@ GET /api/products?category_id=1&page=1&limit=2
 | Status | Meaning |
 | :--- | :--- |
 | `400` | Zod validation error, malformed JSON, or invalid ID format |
+| `401` | Missing or invalid `Authorization` key on protected write endpoints |
 | `404` | Resource or endpoint not found |
 | `409` | Unique constraint violation or foreign key conflict |
 | `429` | Rate limit exceeded (100 requests per 15 minutes per IP) |
@@ -128,16 +130,16 @@ GET /api/products?category_id=1&page=1&limit=2
 
 ## Automated Testing
 
-47 tests across 4 suites (`node:test` + Supertest):
+51 tests across 4 suites (`node:test` + Supertest):
 - `test/categories.schema.test.js` (9 unit tests)
 - `test/products.schema.test.js` (11 unit tests)
-- `test/categories.test.js` (12 integration tests)
-- `test/products.test.js` (15 integration tests, including `category_name` & `category_slug` JOIN assertions)
+- `test/categories.test.js` (14 integration tests, including `401` auth checks)
+- `test/products.test.js` (17 integration tests, including `401` auth checks and `category_name` & `category_slug` JOIN assertions)
 
 ## Deployment (Render / Railway)
 
 1. Set **Root Directory** to `backend`.
-2. Configure `DATABASE_URL` and `CORS_ORIGINS` (cloud platforms inject `PORT` automatically).
+2. Configure `DATABASE_URL`, `CORS_ORIGINS`, and `ADMIN_KEY` (cloud platforms inject `PORT` automatically).
 3. Configure commands:
    - **Build Command:** `pnpm install`
    - **Pre-deploy / Migration Command:** `pnpm migrate`

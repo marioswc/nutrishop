@@ -11,6 +11,7 @@ describe('Categories API (/api/categories)', () => {
 		name: 'Test Category',
 		slug: `test-category-${Date.now()}`,
 	};
+	const expectedKey = process.env.ADMIN_KEY;
 
 	after(async () => {
 		if (createdCategoryId) {
@@ -45,9 +46,29 @@ describe('Categories API (/api/categories)', () => {
 		assert.deepEqual(response.body, []);
 	});
 
+	it('POST /api/categories responds with 401 when Authorization header is missing', async () => {
+		const response = await request(app)
+			.post('/api/categories')
+			.send(testCategory);
+
+		assert.strictEqual(response.status, 401);
+	});
+
+	it('POST /api/categories responds with 401 when Authorization header is invalid', async () => {
+		const response = await request(app)
+			.post('/api/categories')
+			.set('Authorization', 'invalid-key')
+			.send(testCategory);
+
+		assert.strictEqual(response.status, 401);
+	});
+
 	it('POST /api/categories responds with 201 when creating a category', async () => {
 		const payload = testCategory;
-		const response = await request(app).post('/api/categories').send(payload);
+		const response = await request(app)
+			.post('/api/categories')
+			.set('Authorization', expectedKey)
+			.send(payload);
 
 		assert.strictEqual(response.status, 201);
 		assert.strictEqual(response.body.name, payload.name);
@@ -60,6 +81,7 @@ describe('Categories API (/api/categories)', () => {
 	it('POST /api/categories responds with 409 for a duplicate slug', async () => {
 		const response = await request(app)
 			.post('/api/categories')
+			.set('Authorization', expectedKey)
 			.send(testCategory);
 
 		assert.strictEqual(response.status, 409);
@@ -69,6 +91,7 @@ describe('Categories API (/api/categories)', () => {
 		const invalidPayload = { name: '', slug: 'Slug Con Espacios!' };
 		const response = await request(app)
 			.post('/api/categories')
+			.set('Authorization', expectedKey)
 			.send(invalidPayload);
 		assert.strictEqual(response.status, 400);
 	});
@@ -88,6 +111,7 @@ describe('Categories API (/api/categories)', () => {
 
 		const response = await request(app)
 			.patch(`/api/categories/${createdCategoryId}`)
+			.set('Authorization', expectedKey)
 			.send(updateCategoryTest);
 
 		assert.strictEqual(response.status, 200);
@@ -98,6 +122,7 @@ describe('Categories API (/api/categories)', () => {
 		const emptyPayload = {};
 		const response = await request(app)
 			.patch(`/api/categories/${createdCategoryId}`)
+			.set('Authorization', expectedKey)
 			.send(emptyPayload);
 
 		assert.strictEqual(response.status, 400);
@@ -111,6 +136,7 @@ describe('Categories API (/api/categories)', () => {
 
 		const response = await request(app)
 			.put(`/api/categories/${createdCategoryId}`)
+			.set('Authorization', expectedKey)
 			.send(fullUpdatePayload);
 
 		assert.strictEqual(response.status, 200);
@@ -119,9 +145,9 @@ describe('Categories API (/api/categories)', () => {
 	});
 
 	it('DELETE /api/categories/:id responds with 204 when deleting a category', async () => {
-		const response = await request(app).delete(
-			`/api/categories/${createdCategoryId}`,
-		);
+		const response = await request(app)
+			.delete(`/api/categories/${createdCategoryId}`)
+			.set('Authorization', expectedKey);
 
 		assert.strictEqual(response.status, 204);
 		createdCategoryId = null;
