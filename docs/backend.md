@@ -40,7 +40,7 @@ Copy `backend/.env.example` to `backend/.env`:
 | :--- | :--- | :--- |
 | `PORT` | Port injected by cloud platforms (takes precedence over `XPRPORT`) | `3000` |
 | `XPRPORT` | Local server port (defaults to `3000`) | `3000` |
-| `CORS_ORIGINS` | Comma-separated list of allowed production frontend origins | `https://nutrishop.vercel.app` |
+| `CORS_ORIGINS` | Comma-separated list of allowed production frontend origins | `https://nutrishops.vercel.app` |
 | `DATABASE_URL` | Full PostgreSQL connection string (enables SSL; overrides `PG*` vars) | `postgresql://user:pass@host/db` |
 | `PGHOST` | Local PostgreSQL host | `localhost` |
 | `PGPORT` | Local PostgreSQL port | `5432` |
