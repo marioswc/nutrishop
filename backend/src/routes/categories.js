@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { categoryController } from '#/controllers/categories.js';
+import { requireAuth } from '#/middlewares/verifyAuth.js';
 
 export const categories = Router();
 
@@ -7,10 +8,22 @@ categories.get('/categories', categoryController.getAll);
 
 categories.get('/categories/:id', categoryController.getById);
 
-categories.post('/categories', categoryController.createCategory);
+categories.post('/categories', requireAuth, categoryController.createCategory);
 
-categories.put('/categories/:id', categoryController.updateCategory);
+categories.put(
+	'/categories/:id',
+	requireAuth,
+	categoryController.updateCategory,
+);
 
-categories.patch('/categories/:id', categoryController.patchCategory);
+categories.patch(
+	'/categories/:id',
+	requireAuth,
+	categoryController.patchCategory,
+);
 
-categories.delete('/categories/:id', categoryController.deleteCategory);
+categories.delete(
+	'/categories/:id',
+	requireAuth,
+	categoryController.deleteCategory,
+);
