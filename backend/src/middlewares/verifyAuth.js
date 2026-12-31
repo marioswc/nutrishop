@@ -17,7 +17,6 @@ export const requireAuth = (req, res, next) => {
 		req.user = payload;
 		return next();
 	} catch (error) {
-		console.error(error);
 		return res.status(401).json({ error: 'Invalid or expired token' });
 	}
 };

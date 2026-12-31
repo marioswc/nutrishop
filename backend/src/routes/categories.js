@@ -18,6 +18,7 @@ categories.post(
 categories.put(
 	'/categories/:id',
 	requireAuth,
+	requireAdmin,
 	categoryController.updateCategory,
 );
 
