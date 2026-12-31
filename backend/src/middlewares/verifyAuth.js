@@ -16,7 +16,7 @@ export const requireAuth = (req, res, next) => {
 		const payload = jwt.verify(token, expectedKey);
 		req.user = payload;
 		return next();
-	} catch (error) {
+	} catch (_error) {
 		return res.status(401).json({ error: 'Invalid or expired token' });
 	}
 };
