@@ -1,4 +1,5 @@
 import express from 'express';
+import helmet from 'helmet';
 import { corsOptions, limiter } from '#/middlewares/CORS.js';
 import { errorHandler } from '#/middlewares/errorHandler.js';
 import { auth } from '#/routes/auth.js';
@@ -7,8 +8,8 @@ import { health } from '#/routes/health.js';
 import { products } from '#/routes/products.js';
 
 export const app = express();
-
 app.set('trust proxy', 1);
+app.use(helmet());
 app.disable('x-powered-by');
 app.use(corsOptions());
 app.use('/health', health);
