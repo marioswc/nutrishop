@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
+import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { app } from '#/app.js';
 import db from '#/config/db.js';
@@ -9,7 +10,16 @@ describe('Products API (/api/products)', () => {
 	let createdCategoryId;
 	let createdCategorySlug;
 	let createdProductId;
-	const expectedKey = process.env.ADMIN_KEY;
+	const adminToken = jwt.sign(
+		{ id: 1, role: 'admin' },
+		process.env.JWT_SECRET,
+		{ expiresIn: '1h' },
+	);
+	const customerToken = jwt.sign(
+		{ id: 2, role: 'customer' },
+		process.env.JWT_SECRET,
+		{ expiresIn: '1h' },
+	);
 
 	// create temp category for associated products
 	before(async () => {
@@ -19,7 +29,7 @@ describe('Products API (/api/products)', () => {
 		};
 		const response = await request(app)
 			.post('/api/categories')
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(data);
 		assert.strictEqual(response.status, 201);
 		createdCategoryId = response.body.id;
@@ -90,6 +100,22 @@ describe('Products API (/api/products)', () => {
 		assert.strictEqual(response.status, 401);
 	});
 
+	it('POST /api/products responds with 403 when Authorization header requires admin', async () => {
+		const payload = {
+			name: `Unauthorized Whey ${Date.now()}`,
+			description: 'Test product description',
+			price: 49.99,
+			stock: 10,
+			category_id: createdCategoryId,
+			image: 'https://placehold.co/600x600/111111/ffffff?text=Test',
+		};
+		const response = await request(app)
+			.post('/api/products')
+			.set('Authorization', `Bearer ${customerToken}`)
+			.send(payload);
+		assert.strictEqual(response.status, 403);
+	});
+
 	it('POST /api/products responds with 401 when Authorization header is invalid', async () => {
 		const payload = {
 			name: `Unauthorized Whey ${Date.now()}`,
@@ -118,7 +144,7 @@ describe('Products API (/api/products)', () => {
 		};
 		const response = await request(app)
 			.post(routeProduct)
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(payload);
 		assert.strictEqual(response.status, 201);
 		assert.deepEqual(response.body.name, payload.name.trim());
@@ -139,7 +165,7 @@ describe('Products API (/api/products)', () => {
 		};
 		const response = await request(app)
 			.post(routeProduct)
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(payload);
 		assert.strictEqual(response.status, 400);
 	});
@@ -155,7 +181,7 @@ describe('Products API (/api/products)', () => {
 		};
 		const response = await request(app)
 			.post('/api/products')
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(payload);
 		assert.strictEqual(response.status, 409);
 	});
@@ -199,7 +225,7 @@ describe('Products API (/api/products)', () => {
 
 		const response = await request(app)
 			.patch(routeProduct)
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(payload);
 		assert.strictEqual(response.body.name, payload.name);
 		assert.strictEqual(response.status, 200);
@@ -213,7 +239,7 @@ describe('Products API (/api/products)', () => {
 		};
 		const response = await request(app)
 			.patch(routeProduct)
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(payload);
 		assert.strictEqual(response.status, 400);
 	});
@@ -231,7 +257,7 @@ describe('Products API (/api/products)', () => {
 
 		const response = await request(app)
 			.put(routeProduct)
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(payload);
 		assert.strictEqual(response.status, 200);
 		assert.strictEqual(response.body.name, payload.name);
@@ -244,7 +270,7 @@ describe('Products API (/api/products)', () => {
 		const routeProduct = `/api/products/${notExistingId}`;
 		const response = await request(app)
 			.delete(routeProduct)
-			.set('Authorization', expectedKey);
+			.set('Authorization', `Bearer ${adminToken}`);
 		assert.strictEqual(response.status, 404);
 	});
 
@@ -252,7 +278,7 @@ describe('Products API (/api/products)', () => {
 		const routeProduct = `/api/products/${createdProductId}`;
 		const response = await request(app)
 			.delete(routeProduct)
-			.set('Authorization', expectedKey);
+			.set('Authorization', `Bearer ${adminToken}`);
 		assert.strictEqual(response.status, 204);
 		createdProductId = null;
 	});

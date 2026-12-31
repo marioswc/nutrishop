@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
+import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { app } from '#/app.js';
 import db from '#/config/db.js';
@@ -11,7 +12,16 @@ describe('Categories API (/api/categories)', () => {
 		name: 'Test Category',
 		slug: `test-category-${Date.now()}`,
 	};
-	const expectedKey = process.env.ADMIN_KEY;
+	const adminToken = jwt.sign(
+		{ id: 1, role: 'admin' },
+		process.env.JWT_SECRET,
+		{ expiresIn: '1h' },
+	);
+	const customerToken = jwt.sign(
+		{ id: 2, role: 'customer' },
+		process.env.JWT_SECRET,
+		{ expiresIn: '1h' },
+	);
 
 	after(async () => {
 		if (createdCategoryId) {
@@ -63,11 +73,20 @@ describe('Categories API (/api/categories)', () => {
 		assert.strictEqual(response.status, 401);
 	});
 
+	it('POST /api/categories responds with 403 when Authorization header requires admin', async () => {
+		const response = await request(app)
+			.post('/api/categories')
+			.set('Authorization', `Bearer ${customerToken}`)
+			.send(testCategory);
+
+		assert.strictEqual(response.status, 403);
+	});
+
 	it('POST /api/categories responds with 201 when creating a category', async () => {
 		const payload = testCategory;
 		const response = await request(app)
 			.post('/api/categories')
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(payload);
 
 		assert.strictEqual(response.status, 201);
@@ -81,7 +100,7 @@ describe('Categories API (/api/categories)', () => {
 	it('POST /api/categories responds with 409 for a duplicate slug', async () => {
 		const response = await request(app)
 			.post('/api/categories')
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(testCategory);
 
 		assert.strictEqual(response.status, 409);
@@ -91,7 +110,7 @@ describe('Categories API (/api/categories)', () => {
 		const invalidPayload = { name: '', slug: 'Slug Con Espacios!' };
 		const response = await request(app)
 			.post('/api/categories')
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(invalidPayload);
 		assert.strictEqual(response.status, 400);
 	});
@@ -111,7 +130,7 @@ describe('Categories API (/api/categories)', () => {
 
 		const response = await request(app)
 			.patch(`/api/categories/${createdCategoryId}`)
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(updateCategoryTest);
 
 		assert.strictEqual(response.status, 200);
@@ -122,7 +141,7 @@ describe('Categories API (/api/categories)', () => {
 		const emptyPayload = {};
 		const response = await request(app)
 			.patch(`/api/categories/${createdCategoryId}`)
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(emptyPayload);
 
 		assert.strictEqual(response.status, 400);
@@ -136,7 +155,7 @@ describe('Categories API (/api/categories)', () => {
 
 		const response = await request(app)
 			.put(`/api/categories/${createdCategoryId}`)
-			.set('Authorization', expectedKey)
+			.set('Authorization', `Bearer ${adminToken}`)
 			.send(fullUpdatePayload);
 
 		assert.strictEqual(response.status, 200);
@@ -147,7 +166,7 @@ describe('Categories API (/api/categories)', () => {
 	it('DELETE /api/categories/:id responds with 204 when deleting a category', async () => {
 		const response = await request(app)
 			.delete(`/api/categories/${createdCategoryId}`)
-			.set('Authorization', expectedKey);
+			.set('Authorization', `Bearer ${adminToken}`);
 
 		assert.strictEqual(response.status, 204);
 		createdCategoryId = null;
