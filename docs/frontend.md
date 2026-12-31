@@ -1,6 +1,6 @@
 # Frontend Architecture & Guide
 
-The NutriShop frontend is a **React 19 + Vite 8** Single Page Application styled with **Tailwind CSS v4** and organized by **feature** rather than file type.
+The NutriShop frontend is a **React 19 + Vite 8** SPA styled with **Tailwind CSS v4** and organized by **feature**.
 
 ## Folder Structure
 
@@ -32,15 +32,15 @@ frontend/
 ## Key Technical Decisions
 
 ### 1. State Placement & Data Flow
-- **URL as Source of Truth (`useSearchParams`):** Catalog filters (`category_id`, `name`, `page`) live in the URL so searches and filters survive page reloads, work with browser Back/Forward navigation, and produce shareable links. Searching from `/cart` or `/products/:id` automatically navigates back to `/?name=...` and hides `HeroBanner` so matching products appear immediately.
-- **Global Cart State (`CartContext` + `localStorage`):** `CartProvider` avoids deep prop drilling across `Header`, `ProductCard`, `ProductDetail`, and `CartPages`. Supports multi-quantity additions (`addItem(product, quantity)`), refreshes item price/stock metadata when re-adding, initializes lazily from `localStorage` with defensive `try/catch` + `Array.isArray` parsing, and persists automatically on change.
-- **Single-Request Product Details:** `ProductDetail` consumes `category_name` returned directly from the backend SQL `LEFT JOIN`, avoiding redundant `/api/categories` calls, and provides a quantity selector bounded by remaining stock with instant `"Added to cart"` feedback.
-- **Derived State over Duplicated State:** Values like `isActive`, `activeCategory`, `totalItems`, `totalPrice`, `remainingStock`, and `isOutOfStock` are computed during render to maintain a single source of truth.
+- **URL as Source of Truth (`useSearchParams`):** Catalog filters (`category_id`, `name`, `page`) live in the URL for reload persistence, Back/Forward support, and cross-route search.
+- **Global Cart State (`CartContext` + `localStorage`):** Shares cart state without prop drilling, caps additions by stock, refreshes item metadata, and recovers safely from invalid JSON.
+- **Single-Request Product Details:** `ProductDetail` reads `category_name` directly from the backend SQL `LEFT JOIN`, avoiding redundant `/api/categories` calls.
+- **Derived State over Duplication:** Totals, active filters, remaining stock, and out-of-stock flags are computed during render to keep a single source of truth.
 
 ### 2. Custom Data-Fetching Hooks
-- **`useProducts`, `useProduct`, `useCategories`:** Centralize loading, error, and data state with `AbortController` cleanup to prevent race conditions when users switch categories or type quickly.
-- **Retry Support:** `useProducts` and `useProduct` expose a `retry()` trigger so error views can re-run failed requests without reloading the page.
-- **`useDebounce`:** Delays search term updates by `350ms` (with `clearTimeout` cleanup), preventing excessive API calls and preserving backend rate limits.
+- **`useProducts`, `useProduct`, `useCategories`:** Centralize loading/error/data states and cancel in-flight fetches with `AbortController` to prevent race conditions.
+- **Retry Support:** `useProducts` and `useProduct` expose a `retry()` trigger to re-run failed requests without reloading the page.
+- **`useDebounce`:** Delays search updates by `350ms` (with cleanup) to minimize API calls and protect backend rate limits.
 
 ### 3. Routing
 Configured in [`Main.jsx`](../frontend/src/components/layout/Main.jsx) with a persistent `Header` and `Footer`:
@@ -53,21 +53,20 @@ Configured in [`Main.jsx`](../frontend/src/components/layout/Main.jsx) with a pe
 | `*` | `NotFoundPage` | Catch-all 404 screen |
 
 ### 4. Accessibility & Color System (WCAG 2.1 AAA)
-All design tokens are defined in [`global.css`](../frontend/src/global.css) and verified at **≥ 7.0:1** contrast:
+Design tokens in [`global.css`](../frontend/src/global.css) are verified at **≥ 7.0:1** contrast:
 
-- **Primary action (`#1C1C1C` bg / `#FFFFFF` text):** `17.04:1` (AAA)
-- **Primary hover (`#333333` bg / `#FFFFFF` text):** `12.63:1` (AAA)
-- **Active accent (`#FF855E` bg / `#1C1C1C` text):** `7.12:1` (AAA)
-- **Main text (`#1C1C1C`) & secondary text (`#454340`):** `7.56:1 – 17.04:1` across all surfaces (AAA)
-- **Error / destructive text (`text-red-800`):** `7.18:1 – 8.31:1` across white, page, and tinted surfaces (AAA)
-- Semantic landmarks (`<header>`, `<main>`, `<aside>`, `<nav>`, `<footer>`), `aria-pressed`, `aria-current`, `aria-live="polite"`, `role="status"` / `sr-only` on skeletons, and `scrollbar-gutter: stable` to prevent horizontal layout shift.
+- **Primary action (`#1C1C1C` / `#FFFFFF`):** `17.04:1` (AAA) · **Hover (`#333333`):** `12.63:1` (AAA)
+- **Active accent (`#FF855E` / `#1C1C1C`):** `7.12:1` (AAA)
+- **Body text (`#1C1C1C` & `#454340`):** `7.56:1 – 17.04:1` across all surfaces (AAA)
+- **Destructive / error text (`text-red-800`):** `7.18:1 – 8.31:1` across surfaces (AAA)
+- **Semantics & stability:** Landmark tags, `aria-pressed`, `aria-current`, `aria-live="polite"`, skeleton `sr-only` labels, and `scrollbar-gutter: stable`.
 
 ## Automated Testing
 
-14 automated tests across 3 suites using **Vitest**, **React Testing Library**, **@testing-library/user-event**, and **jsdom**:
-- `src/test/cart.test.jsx` (6 tests): `CartProvider` / `useCart` unit tests (`localStorage` sync, invalid JSON recovery, stock caps, quantity updates) and `CartPages` component interactions.
-- `src/test/products.test.jsx` (4 tests): `ProductCard` and `ProductDetail` rendering (`category_name`, out-of-stock states, quantity selector, and add-to-cart visual feedback).
-- `src/test/catalog.test.jsx` (4 tests): `App` UI integration tests covering `HeroBanner`, category filtering, cross-route search from `/cart`, search clearing, and error retry flows.
+14 tests across 3 suites using **Vitest**, **React Testing Library**, **@testing-library/user-event**, and **jsdom**:
+- `src/test/cart.test.jsx` (6 tests): `CartProvider` / `useCart` unit logic (`localStorage`, stock caps, JSON recovery) and `CartPages` interactions.
+- `src/test/products.test.jsx` (4 tests): `ProductCard` and `ProductDetail` rendering, stock bounds, and add-to-cart feedback.
+- `src/test/catalog.test.jsx` (4 tests): `App` UI integration covering `HeroBanner`, filters, cross-route search, and error retry flows.
 
 ## Environment Variables
 
@@ -75,12 +74,11 @@ Copy `frontend/.env.example` to `frontend/.env`:
 
 | Variable | Description | Example |
 | :--- | :--- | :--- |
-| `VITE_API_URL` | Base URL of the NutriShop backend API (defaults to `http://localhost:3000`) | `https://nutrishop.onrender.com` |
+| `VITE_API_URL` | Base URL of the backend API (defaults to `http://localhost:3000`) | `https://nutrishop.onrender.com` |
 
 ## Deployment (Vercel)
 
-1. Set **Root Directory** to `frontend`.
-2. Set **Build Command** to `pnpm build` and **Output Directory** to `dist`.
-3. Add environment variable `VITE_API_URL=https://nutrishop.onrender.com`.
-4. [`frontend/vercel.json`](../frontend/vercel.json) rewrites all routes (`/(.*)`) to `/index.html` so direct loads and browser refreshes on `/cart` or `/products/:id` resolve properly without 404s.
-5. Add your Vercel production URL to `CORS_ORIGINS` in the backend environment variables.
+1. Set **Root Directory** to `frontend`, **Build Command** to `pnpm build`, and **Output Directory** to `dist`.
+2. Add environment variable `VITE_API_URL=https://nutrishop.onrender.com`.
+3. [`frontend/vercel.json`](../frontend/vercel.json) rewrites `/(.*)` to `/index.html` so direct loads/refreshes on SPA routes avoid 404s.
+4. Add the Vercel production URL to `CORS_ORIGINS` in the backend environment variables.

@@ -7,33 +7,40 @@ Full-stack e-commerce web application for a sports nutrition and supplements sto
 ## Live Deployment
 
 - **Live API:** `https://nutrishop.onrender.com` — [Health Check](https://nutrishop.onrender.com/health) · [Categories](https://nutrishop.onrender.com/api/categories) · [Products](https://nutrishop.onrender.com/api/products?page=1&limit=10)
-- **Live Frontend:** Deployed on Vercel _([Frontend](https://frontend-three-inky-79.vercel.app/))_
+- **Live Frontend:** Deployed on Vercel _([Frontend](https://nutrishops.vercel.app/))_
 
 > **Note:** The backend runs on Render's free tier; the first request after inactivity may take ~30 seconds to wake up.
 
+## Why NutriShop?
+
+- **End-to-end fundamentals:** Built without heavy meta-frameworks to practice React state/routing, Express 5 middleware design, and relational PostgreSQL modeling.
+- **Real storefront problems solved:** Tackles URL-synced filtering, race-condition cancellation, stock-bounded cart persistence, JWT/RBAC route protection, and WCAG AAA accessibility.
+- **Production-ready workflow:** Verified with **82 automated tests**, idempotent SQL migrations/seeding, and path-scoped GitHub Actions CI pipelines.
+
 ## Key Features
 
-- **Dynamic Product Catalog (96 products, 6 categories):** Hero banner featuring a clickable Best Seller card (auto-hidden while searching), server-side filtering by category, case-insensitive partial search (`ILIKE`), and pagination synced with URL query parameters (`/?category_id=1&name=whey&page=2`).
-- **Cross-Route Debounced Search & Race-Condition Protection:** Search from any route (`/cart`, `/products/:id`) with automatic redirect to the catalog, one-click clear button, custom `useDebounce` hook (350ms), and `AbortController` cancellation in data-fetching hooks to prevent stale responses.
-- **Product Detail View (`/products/:id`):** Dynamic routing with React Router, single-request category resolution via backend SQL `LEFT JOIN`, quantity selector bounded by remaining stock, live cart count indicator, dedicated skeleton loader, and retryable error states.
-- **Persistent Shopping Cart (`/cart`):** Global state via React Context (`CartContext`) persisted to `localStorage`, enforcing product stock limits, multi-quantity additions with instant visual feedback, product links back to detail views, quantity controls, item removal, clear cart, and responsive layouts.
-- **Resilient UX & Accessibility (WCAG 2.1 AAA):** Skeleton loaders for catalog, filters, and product detail; retryable error states; 404 fallback page; semantic HTML (`<nav>`, `<dl>`, `<aside>`, ARIA attributes & live regions); and a color system verified at **≥ 7.0:1** contrast.
+- **Product Catalog (96 products, 6 categories):** Hero banner with Best Seller card, server-side category filtering, partial search (`ILIKE`), and URL-synced pagination.
+- **Cross-Route Search & Request Safety:** Search from any route with redirect to `/`, 350ms `useDebounce`, and `AbortController` to cancel stale requests.
+- **Product Detail (`/products/:id`):** Single-request category data via SQL `LEFT JOIN`, stock-bounded quantity selector, skeletons, and retryable error states.
+- **Persistent Cart (`/cart`):** Global `CartContext` synced to `localStorage` with stock limits, multi-quantity additions, and instant visual feedback.
+- **Accessible UX (WCAG 2.1 AAA):** Skeleton loaders, 404 fallback, semantic landmarks/ARIA attributes, and color tokens verified at **≥ 7.0:1** contrast.
 
 ## Engineering Highlights
 
-- **Layered Backend Architecture:** Clear separation of concerns (`routes → controllers → services → schemas`) with **13 REST endpoints**, **Zod** runtime validation, parameterized SQL queries with `LEFT JOIN` category enrichment, rate limiting, and environment-driven CORS (`CORS_ORIGINS`).
-- **Automated Quality & CI:** **61 automated tests** — **47 backend tests** (20 schema unit tests + 27 integration tests with `node:test` and Supertest against PostgreSQL 16) and **14 frontend tests** (Vitest + React Testing Library + jsdom) — plus **2 GitHub Actions CI pipelines** (Biome + PostgreSQL test suite for backend; ESLint + Vitest + Vite production build for frontend).
-- **Idempotent Database Workflow:** Versioned SQL migrations and transactional upsert seeding (`ON CONFLICT DO UPDATE`) safe to run repeatedly across local and production environments.
+- **Layered REST API (16 endpoints):** `routes → controllers → services → schemas` with Zod v4 validation, parameterized SQL, rate limiting, and env-driven CORS.
+- **JWT Auth & Role-Based Access:** `bcryptjs` password hashing, signed Bearer JWTs, and chained `requireAuth` + `requireAdmin` middlewares (`401` / `403`).
+- **Automated Testing & CI (82 tests):** 68 backend tests (`node:test` + Supertest + PostgreSQL 16), 14 frontend tests (Vitest + RTL), and 2 GitHub Actions workflows.
+- **Idempotent Database Workflow:** Versioned SQL migrations and transactional upsert seeding safe to re-run across local, CI, and production environments.
 
 ## Tech Stack
 
-| Layer            | Technologies                                                                  |
-| :--------------- | :---------------------------------------------------------------------------- |
-| **Frontend**     | React 19, React Compiler, React Router, Vite 8, Tailwind CSS v4, Lucide Icons |
-| **Backend**      | Node.js 24 (ESM), Express 5, Zod v4, CORS, Express Rate Limit                 |
-| **Database**     | PostgreSQL (`pg`), versioned SQL migrations, idempotent upsert seed           |
-| **Testing & CI** | `node:test`, Supertest, Vitest, React Testing Library, ESLint, Biome, Actions |
-| **Deployment**   | Vercel (Frontend SPA) & Render + Managed PostgreSQL (Backend API)             |
+| Layer            | Technologies                                                                        |
+| :--------------- | :---------------------------------------------------------------------------------- |
+| **Frontend**     | React 19, React Compiler, React Router, Vite 8, Tailwind CSS v4, Lucide Icons       |
+| **Backend**      | Node.js 24 (ESM), Express 5, Zod v4, `bcryptjs`, `jsonwebtoken`, CORS, Rate Limit   |
+| **Database**     | PostgreSQL (`pg`), versioned SQL migrations, idempotent upsert seed                 |
+| **Testing & CI** | `node:test`, Supertest, Vitest, React Testing Library, ESLint, Biome, Actions       |
+| **Deployment**   | Vercel (Frontend SPA) & Render + Managed PostgreSQL (Backend API)                   |
 
 ## Repository Structure
 
@@ -48,11 +55,9 @@ nutrishop/
 
 ## Documentation
 
-Responsibilities are split into focused guides inside [`docs/`](./docs/):
-
-- **[Frontend Guide](./docs/frontend.md):** Feature-based architecture, routing, state management (`CartContext` + URL params), custom hooks, WCAG AAA color tokens, and Vercel deployment.
-- **[Backend & API Reference](./docs/backend.md):** Layered architecture, all 13 REST endpoints, pagination format, error codes, environment variables, database seeding, tests, and Render deployment.
-- **[Development & Setup](./docs/development.md):** Local prerequisites, environment setup, migrations, scripts, and CI pipelines.
+- **[Frontend Guide](./docs/frontend.md):** Feature architecture, routing, state (`CartContext` + URL params), hooks, WCAG AAA tokens, and Vercel deploy.
+- **[Backend & API Reference](./docs/backend.md):** Layered architecture, all 16 REST endpoints, JWT/RBAC auth, env vars, migrations, tests, and Render deploy.
+- **[Development & Setup](./docs/development.md):** Prerequisites, local setup, scripts, CI workflows, and roadmap.
 
 ## Quick Start
 

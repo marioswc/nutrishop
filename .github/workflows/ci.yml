@@ -70,6 +70,7 @@ jobs:
       PGUSER: postgres
       PGPASSWORD: postgres
       PGDATABASE: nutrishop_test
+      JWT_SECRET: test-jwt-secret
 
     steps:
       - name: Checkout repository

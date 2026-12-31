@@ -8,6 +8,7 @@ import ProductGrid from "#/features/products/components/ProductGrid.jsx";
 import ProductGridSkeleton from "#/features/products/components/ProductGridSkeleton.jsx";
 import { useDebounce } from "#/features/products/hooks/useDebounce.js";
 import { useProducts } from "#/features/products/hooks/useProducts.js";
+import { useSlowLoading } from "../features/products/hooks/useSlowLoading";
 
 function CatalogPages({ search }) {
   const debouncedSearch = useDebounce(search, 350);
@@ -83,6 +84,7 @@ function CatalogPages({ search }) {
     categoryId: selectedCategory,
     name: debouncedSearch,
   });
+  const isSlowLodaing = useSlowLoading(isLoading);
 
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 flex flex-col">
@@ -103,6 +105,15 @@ function CatalogPages({ search }) {
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
           />
+          {isSlowLodaing && (
+            <p
+              role="status"
+              aria-live="polite"
+              className="mb-4 rounded-xl bg-cards border border-border px-4 py-3 text-main text-center text-lg"
+            >
+              Waking up the server may take a few seconds
+            </p>
+          )}
           {isLoading && <ProductGridSkeleton />}
           {!isLoading && (
             <>

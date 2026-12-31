@@ -1,16 +1,37 @@
 import { Router } from 'express';
 import { productController } from '#/controllers/products.js';
+import { requireAdmin, requireAuth } from '#/middlewares/verifyAuth.js';
 
 export const products = Router();
 
 products.get('/products', productController.getAll);
 
-products.post('/products', productController.createProd);
-
 products.get('/products/:id', productController.getProdById);
 
-products.put('/products/:id', productController.updateProd);
+products.post(
+	'/products',
+	requireAuth,
+	requireAdmin,
+	productController.createProd,
+);
 
-products.patch('/products/:id', productController.patchProd);
+products.put(
+	'/products/:id',
+	requireAuth,
+	requireAdmin,
+	productController.updateProd,
+);
 
-products.delete('/products/:id', productController.deleteProd);
+products.patch(
+	'/products/:id',
+	requireAuth,
+	requireAdmin,
+	productController.patchProd,
+);
+
+products.delete(
+	'/products/:id',
+	requireAuth,
+	requireAdmin,
+	productController.deleteProd,
+);
