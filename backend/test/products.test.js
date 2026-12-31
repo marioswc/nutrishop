@@ -100,7 +100,7 @@ describe('Products API (/api/products)', () => {
 		assert.strictEqual(response.status, 401);
 	});
 
-	it('POST /api/products responds with 403 when Authorization header requires admin', async () => {
+	it('POST /api/products responds with 403 when user is not an admin', async () => {
 		const payload = {
 			name: `Unauthorized Whey ${Date.now()}`,
 			description: 'Test product description',

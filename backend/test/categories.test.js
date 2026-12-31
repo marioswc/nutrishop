@@ -73,7 +73,7 @@ describe('Categories API (/api/categories)', () => {
 		assert.strictEqual(response.status, 401);
 	});
 
-	it('POST /api/categories responds with 403 when Authorization header requires admin', async () => {
+	it('POST /api/categories responds with 403 when user is not an admin', async () => {
 		const response = await request(app)
 			.post('/api/categories')
 			.set('Authorization', `Bearer ${customerToken}`)
