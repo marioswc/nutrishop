@@ -59,7 +59,7 @@ The app runs at `http://localhost:5173`.
 | `pnpm start` | Starts API in production mode (`node src/server.js`) |
 | `pnpm migrate` | Applies pending SQL migrations from `db/migrations/` |
 | `pnpm seed` | Applies migrations and upserts the 96-product catalog |
-| `pnpm test` | Runs all 53 unit and integration tests (`node --test`) |
+| `pnpm test` | Runs all 68 unit and integration tests (`node --test`) |
 | `pnpm check` | Runs Biome linter and formatter (`biome check --write`) |
 
 ### Frontend (`frontend/`)
@@ -77,11 +77,11 @@ The app runs at `http://localhost:5173`.
 
 Two path-scoped workflows run on pushes and PRs to `main` and `dev`:
 
-- **Backend CI ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)):** Runs `pnpm biome ci`, then spins up PostgreSQL 16 to execute `pnpm migrate`, `pnpm seed`, and all 53 tests.
+- **Backend CI ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)):** Runs `pnpm biome ci`, then spins up PostgreSQL 16 to execute `pnpm migrate`, `pnpm seed`, and all 68 tests.
 - **Frontend CI ([`.github/workflows/frontend-ci.yml`](../.github/workflows/frontend-ci.yml)):** Runs ESLint (`pnpm lint`), 14 Vitest tests (`pnpm test`), and production build verification (`pnpm build`).
 
 ## Planned Roadmap (v2)
 
-- Auth integration tests (`register`, `login`, `/me`) and frontend login/register UI
+- Frontend login/register UI (`AuthContext`, `/login`, `/register`)
 - Checkout flow & order confirmation page
 - Persistent `orders` & `order_items` tables with transactional stock deduction

@@ -21,7 +21,7 @@ backend/
 │   ├── services/            # Parameterized SQL queries, bcrypt hashing, and JWT signing
 │   ├── app.js               # Express app factory (separated for Supertest)
 │   └── server.js            # HTTP listener entry point
-└── test/                    # 53 automated tests (20 unit + 33 integration)
+└── test/                    # 68 automated tests (27 unit + 41 integration)
 ```
 
 ### Key Backend Engineering Choices
@@ -139,7 +139,9 @@ GET /api/products?category_id=1&page=1&limit=2
 
 ## Automated Testing
 
-53 tests across 4 suites (`node:test` + Supertest):
+68 tests across 6 suites (`node:test` + Supertest):
+- `test/auth.schema.test.js` (7 unit tests): Register/login validation, email normalization, password preservation, and role stripping.
+- `test/auth.test.js` (8 integration tests): Register, duplicate email (`409`), login (`200`/`401`), and `/api/auth/me` (`200`/`401`).
 - `test/categories.schema.test.js` (9 unit tests): Category payload, partial update, and query validation.
 - `test/products.schema.test.js` (11 unit tests): Product payload, coercion, and pagination validation.
 - `test/categories.test.js` (15 integration tests): Full CRUD, `401` auth checks, and `403` role checks.

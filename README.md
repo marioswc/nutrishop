@@ -15,7 +15,7 @@ Full-stack e-commerce web application for a sports nutrition and supplements sto
 
 - **End-to-end fundamentals:** Built without heavy meta-frameworks to practice React state/routing, Express 5 middleware design, and relational PostgreSQL modeling.
 - **Real storefront problems solved:** Tackles URL-synced filtering, race-condition cancellation, stock-bounded cart persistence, JWT/RBAC route protection, and WCAG AAA accessibility.
-- **Production-ready workflow:** Verified with **67 automated tests**, idempotent SQL migrations/seeding, and path-scoped GitHub Actions CI pipelines.
+- **Production-ready workflow:** Verified with **82 automated tests**, idempotent SQL migrations/seeding, and path-scoped GitHub Actions CI pipelines.
 
 ## Key Features
 
@@ -29,7 +29,7 @@ Full-stack e-commerce web application for a sports nutrition and supplements sto
 
 - **Layered REST API (16 endpoints):** `routes → controllers → services → schemas` with Zod v4 validation, parameterized SQL, rate limiting, and env-driven CORS.
 - **JWT Auth & Role-Based Access:** `bcryptjs` password hashing, signed Bearer JWTs, and chained `requireAuth` + `requireAdmin` middlewares (`401` / `403`).
-- **Automated Testing & CI (67 tests):** 53 backend tests (`node:test` + Supertest + PostgreSQL 16), 14 frontend tests (Vitest + RTL), and 2 GitHub Actions workflows.
+- **Automated Testing & CI (82 tests):** 68 backend tests (`node:test` + Supertest + PostgreSQL 16), 14 frontend tests (Vitest + RTL), and 2 GitHub Actions workflows.
 - **Idempotent Database Workflow:** Versioned SQL migrations and transactional upsert seeding safe to re-run across local, CI, and production environments.
 
 ## Tech Stack
